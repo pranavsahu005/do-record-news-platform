@@ -1,20 +1,35 @@
 # Design System & UX Principles
 
-## Editorial Broadsheet Aesthetic
+[Back to Showcase Overview](../README.md) · [Features & Roadmap](FEATURES_AND_ROADMAP.md) · [Architecture & Database Plan](ARCHITECTURE_AND_DATABASE.md)
 
-Do Record pairs classic Indian newspaper hierarchy with a calm, modern reading surface designed for both national and regional editions:
+---
 
-- **Warm Newsprint Canvas (Light):** `#FAF9F6` background with `#F0EEE9` soft stone surfaces, `#D6D0C2` hairline rules, and `#1F1F23` charcoal ink (avoiding harsh `#000000`).
-- **Architectural Obsidian (Dark):** `#0B0C0E` canvas with `#15171A` elevated card surfaces and `#F0EEE9` warm off-white text.
-- **Editorial Accents:** Pomegranate / Crimson (`#B91C1C` / `#9E1B32`) for breaking signals and primary actions, Barbera (`#5C1628`) for masthead depth, and Slate Sky (`#97C2EC`) for weather/data chips.
+## 1. Editorial Broadsheet Color Tokens
 
-## Bilingual Devanagari Ergonomics
+Do Record pairs classic newspaper hierarchy with a calm, glare-free reading surface across Light and Dark modes:
 
-- **No Over-Bold Hindi:** `Noto Sans Devanagari` is strictly kept at weights `400`, `500`, and `600` (never `700+`) to keep Devanagari glyphs clean and legible on mobile screens.
-- **Generous Line-Height & Matra Clearance:** Headlines use `1.45+` line-height and article body copy uses `1.75–1.78` so upper and lower matras never collide or clip.
-- **English Pairing:** `Newsreader` editorial serif for headlines paired with `Plus Jakarta Sans` and `IBM Plex Mono` (tabular numbers for rankings and timestamps).
+| Token | Light Mode | Dark Mode | Role |
+| :--- | :---: | :---: | :--- |
+| **Canvas** | `#FAF9F6` | `#0B0C0E` | Warm newsprint / deep obsidian page background |
+| **Surface** | `#F0EEE9` | `#15171A` | Soft stone / elevated slate cards and callouts |
+| **Border** | `#D6D0C2` | `#26282E` | Hairline broadsheet rules and structural dividers |
+| **Ink** | `#1F1F23` | `#F0EEE9` | Primary charcoal / warm off-white reading text |
+| **Pomegranate / Crimson** | `#B91C1C` / `#9E1B32` | `#E5484D` | Breaking news signals, primary CTAs, active tabs |
+| **Barbera** | `#5C1628` | `#5C1628` | Masthead depth, footer surfaces, editorial bars |
+| **Slate Sky** | `#97C2EC` | `#6FA3D6` | Weather/AQI chips, regional badges, focus rings |
 
-## Motion & Accessibility
+---
 
-- **Public-Only Smooth Scroll:** Lenis smooth scrolling runs strictly on public reader routes and is bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, and `/login` for instant native form/table responsiveness.
-- **Reduced Motion Compliance:** `prefers-reduced-motion: reduce` disables Lenis and GSAP animations automatically.
+## 2. Bilingual Devanagari Typography Ergonomics
+
+- **Controlled Devanagari Weights:** `Noto Sans Devanagari` is loaded and applied strictly at weights `400`, `500`, and `600` (never `700+`) so Hindi glyphs stay crisp and uncrowded on mobile screens.
+- **Matra-Safe Line Heights:** Headlines use `1.45+` line-height and article body copy uses `1.75–1.78`, with vertical clip-mask bleed padding on animated headings so upper and lower matras never clip.
+- **English & Tabular Pairing:** `Newsreader` serif for English editorial headlines paired with `Plus Jakarta Sans` for UI controls and `IBM Plex Mono` (`tabular-nums`) for rankings and timestamps.
+
+---
+
+## 3. Motion & Accessibility Invariants
+
+- **Public-Only Smooth Scroll:** Lenis smooth scrolling runs strictly on public reader routes (synced to a single `gsap.ticker` clock) and is bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, and `/login` for instant native form and table scrolling.
+- **Scroll-Safe Layout Clipping:** Uses `overflow-x: clip` on `.public-shell-clip` rather than `overflow-x: hidden` on `html`/`body`, preserving `position: sticky` and GSAP `ScrollTrigger`.
+- **Reduced Motion Compliance:** `prefers-reduced-motion: reduce` automatically disables Lenis and GSAP animations.

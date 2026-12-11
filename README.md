@@ -1,51 +1,68 @@
 <div align="center">
 
-<img src="screenshots/app-showcase-banner.png" alt="Do Record — All-India Digital News Platform & Newsroom CMS" width="100%" />
+<img src="assets/hero-showcase.svg" alt="Do Record — All-India News Management Platform &amp; CRM" width="100%" />
 
-# Do Record — All-India News Management Platform & CRM
-
-**A Bilingual (English & Hindi Devanagari) Digital Broadsheet, No-Code Visual Website Studio, and Role-Based Newsroom CRM built for National & Regional Media Houses across India.**
+<br /><br />
 
 [![Platform](https://img.shields.io/badge/Platform-All--India%20News%20CMS%20%26%20CRM-B91C1C?style=for-the-badge)](docs/FEATURES_AND_ROADMAP.md)
-[![Languages](https://img.shields.io/badge/Bilingual-English%20%2B%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-5C1628?style=for-the-badge)](docs/DESIGN_AND_UX.md)
-[![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-1F1F23?style=for-the-badge)](docs/ARCHITECTURE_AND_DATABASE.md)
+[![Bilingual](https://img.shields.io/badge/Bilingual-English%20%2B%20Hindi%20Devanagari-5C1628?style=for-the-badge)](docs/DESIGN_AND_UX.md)
+[![Architecture](https://img.shields.io/badge/Architecture-React%2019%20%2B%20Express%20%2B%20PostgreSQL%20Plan-1F1F23?style=for-the-badge)](docs/ARCHITECTURE_AND_DATABASE.md)
 [![License](https://img.shields.io/badge/License-Commercial%20Proprietary-9E1B32?style=for-the-badge)](#-copyright--licensing)
 
-[Overview](#-30-second-product-overview) • [Visual Showcase](#-visual-showcase) • [Capabilities](#-platform-capabilities) • [Roadmap](#-implemented-vs-planned-features) • [Architecture](#-architecture--all-india-scale) • [Ecosystem](#-founder--ecosystem)
+<br />
 
+[Product Overview](#-1-all-india-news-management-platform) •
+[Visual Showcase](#-3-visual-showcase--product-previews) •
+[Architecture](#-4-system--frontend-architecture) •
+[Workflows & RBAC](#-5-editorial-workflow--role-based-access) •
+[Database ER](#-6-database-architecture--er-model) •
+[All-India Scale](#-8-performance-security--all-india-scalability) •
+[Ecosystem](#-10-contributors-founder--ecosystem)
+
+</div>
+
+<img src="assets/section-divider.svg" alt="" width="100%" />
+
+> **Commercial Showcase Notice:** This public repository is a **technical architecture portfolio and client product showcase** for **Do Record** (`dorecord.in`). Proprietary application source code, environment secrets, credentials, and live datasets are maintained strictly inside a private repository.
+
+---
+
+## 1. All-India News Management Platform
+
+**Do Record** is an enterprise-grade, **All-India Digital News Management Platform & Newsroom CRM** engineered for national media networks, multi-bureau digital newspapers, and regional journalism desks.
+
+Instead of stitching together fragile CMS plugins, separate recruitment forms, and manual homepage edits, Do Record unifies **four core systems** into one cohesive platform:
+
+1. **Bilingual Digital Broadsheet:** High-contrast English & Hindi Devanagari reading experience with Light/Dark parity, district/state hubs, Web Speech API audio narration (TTS), and offline PWA caching.
+2. **No-Code Visual Website Studio:** Shopify/Canva-inspired click-to-edit homepage builder with Desktop/Mobile live preview, Draft/Publish state, Seat-Booking story pickers, and version revert.
+3. **4-Role Editorial & Operations CRM:** Role-scoped workspaces (`Super Admin`, `Manager / Editor`, `Journalist`, `Job Applicant`) plus an integrated Subscribers & Signups mail inbox.
+4. **Newsroom Recruitment Pipeline:** Built-in `/apply-job` portal with server-side magic-byte resume validation, live 4-step applicant tracking, editor-applicant messaging, and one-click promotion to `JOURNALIST`.
+
+---
+
+## 2. Key Capabilities & Feature Map
+
+<div align="center">
+  <img src="assets/feature-map.svg" alt="Do Record Product Feature Map" width="100%" />
 </div>
 
 ---
 
-> **Commercial Showcase Notice:** This public repository presents the product architecture, UI/UX previews, and technical roadmap of **Do Record** (`dorecord.in`) for clients and partners. Proprietary source code, credentials, and live datasets are maintained privately.
+## 3. Visual Showcase & Product Previews
 
----
-
-## 🎯 30-Second Product Overview
-
-**Do Record** replaces fragmented WordPress plugins, slow mobile templates, and disconnected spreadsheets with **one unified News Management Platform & CRM**:
-
-| For Readers (Public Broadsheet) | For Editors (Visual Website Studio) | For Newsroom Leaders (CRM & Hiring) |
-| :--- | :--- | :--- |
-| Fast, calm, newspaper-grade reading in **English & Hindi** with Light/Dark themes | **Click-to-edit homepage builder** with live Desktop/Mobile preview & Draft/Publish | **4-role access control** (`Super Admin`, `Manager/Editor`, `Journalist`, `Applicant`) |
-| **Audio Narration (TTS)**, typography scaling, bookmarks, Weather/AQI, and offline PWA | **Seat-Booking slot control** for Hero Lead, Trending `#01–#10`, and Regional Feeds | Built-in **Recruitment Desk** (`/apply-job` → status tracker → 1-click Journalist promotion) |
-| **Curved Visual Carousel**, Web Stories, Video Reports, and Breaking News Ticker | **Instant version history & revert** — zero code deployments needed for layout changes | **Audience & Subscribers Inbox** with optional email alert forwarding |
-
----
-
-## 📸 Visual Showcase
+All screenshots below are captured directly from the live Do Record broadsheet and admin studio interfaces.
 
 ### Public Broadsheet & Reader Experience
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/desktop-home-light.png" alt="Desktop Home Light Mode" />
-      <br /><strong>Broadsheet Front Page — Light Mode</strong>
+      <img src="screenshots/desktop-home-light.png" alt="Desktop Broadsheet Light Mode" />
+      <br /><strong>Broadsheet Front Page — Light Mode (<code>#FAF9F6</code>)</strong>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/desktop-home-dark.png" alt="Desktop Home Dark Mode" />
-      <br /><strong>Broadsheet Front Page — Dark Mode</strong>
+      <img src="screenshots/desktop-home-dark.png" alt="Desktop Broadsheet Dark Mode" />
+      <br /><strong>Broadsheet Front Page — Dark Mode (<code>#0B0C0E</code>)</strong>
     </td>
   </tr>
   <tr>
@@ -55,7 +72,7 @@
     </td>
     <td align="center" width="50%">
       <img src="screenshots/desktop-web-stories.png" alt="Full-Screen Web Stories" />
-      <br /><strong>Tap-Through Visual Web Stories</strong>
+      <br /><strong>Full-Screen Tap-Through Web Stories</strong>
     </td>
   </tr>
 </table>
@@ -66,17 +83,17 @@
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/desktop-admin-visual-editor.png" alt="Visual Website Studio" />
-      <br /><strong>Shopify/Canva-Style Visual Website Studio</strong>
+      <br /><strong>Visual Website Studio (Click-to-Edit Bento Canvas)</strong>
     </td>
     <td align="center" width="50%">
-      <img src="screenshots/desktop-admin-ticker.png" alt="Breaking Ticker & Trending Manager" />
-      <br /><strong>Breaking News Ticker & Trending #01–#10 Manager</strong>
+      <img src="screenshots/desktop-admin-ticker.png" alt="Breaking Ticker and Trending Manager" />
+      <br /><strong>Breaking Ticker &amp; Trending #01–#10 Workbench</strong>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/mobile-home.png" alt="Mobile Reader View" />
-      <br /><strong>Mobile-First Reader Experience</strong>
+      <br /><strong>Mobile Broadsheet Experience</strong>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/mobile-admin.png" alt="Mobile Admin Desk" />
@@ -87,92 +104,221 @@
 
 ---
 
-## ⚡ Platform Capabilities
+## 4. System & Frontend Architecture
 
-### 1. Public News Platform
-- **All-India & Regional Coverage:** Supports national desks alongside configurable state/district hubs (demonstrated with a 12-district regional module) and bilingual `en` / `hi` / `hinglish` story filtering.
-- **Editorial Typography & Accessibility:** Ergonomic `Noto Sans Devanagari` (`400`/`500`/`600` weights—never over-bolded) paired with `Newsreader` serif and reader-controlled font size, line spacing, and reading surface tint.
-- **Multimedia Storytelling:** Curved-mask inertial carousel (images + muted looping video clips), tap-through Web Stories, allowlisted Video/Reels hubs, and floating Web Speech API audio narration.
-- **Discovery & Syndication:** Instant search, IST date archive, live Weather & AQI widget, RSS (`/rss.xml`), and XML Sitemap (`/sitemap.xml`).
+### A. System Architecture & Request Lifecycle
 
-### 2. Newsroom Publishing & CRM Workflows
-- **6-Workspace Editorial Shell:** Cleanly organized into *Overview*, *Newsroom*, *Media & Ticker*, *Job Applications*, *Website Editor*, and *Settings & Team*.
-- **Full Editorial Lifecycle:** `DRAFT` → `PENDING_REVIEW` → `CHANGES_REQUESTED` / `SCHEDULED` / `PUBLISHED` → `ARCHIVED` with revision history and built-in HI↔EN translation assistance.
-- **Recruitment & Team Onboarding:** Candidates apply via `/apply-job` (with magic-byte-validated resume uploads), track progress in `/applicant`, message editors, and get promoted to `JOURNALIST` in one click.
+```mermaid
+flowchart LR
+    U["Public Readers & Staff<br/>(Desktop / Mobile PWA)"] -->|HTTPS + HttpOnly Cookie / Bearer| E["Express API &amp; Static Gateway<br/>(CSRF Guard + Rate Limiter + Zod)"]
+    E -->|Public Feeds &amp; Search| P["Public REST Endpoints<br/>/api/home, /api/articles, /api/weather"]
+    E -->|Role-Scoped Mutations| A["Admin &amp; Hiring REST APIs<br/>/api/admin/*, /api/jobs/*"]
+    E -->|Current Runtime Reads/Writes| J["Atomic JSON Store<br/>(Single-Node Persistence)"]
+    E -.->|Optional Write Mirror| I["InsForge PostgREST + S3<br/>(Schema &amp; RLS Ready)"]
+```
 
----
-
-## 📊 Implemented vs. Planned Features
-
-| Capability | Current Status | Notes |
-| :--- | :---: | :--- |
-| Bilingual Broadsheet UI, District Feeds, Search & Archive | ✅ **Live** | English & Hindi Devanagari with Light/Dark themes |
-| Visual Website Studio (Draft, Publish, Seat Booking, Revert) | ✅ **Live** | Desktop & Mobile preview canvas |
-| 4-Role RBAC, Unified Login & Recruitment Pipeline | ✅ **Live** | `scrypt` password hashing, `HttpOnly` sessions, CSRF guard |
-| Curved Visual Carousel, Web Stories, Videos/Reels & TTS Audio | ✅ **Live** | Supports images, muted looping clips & Web Speech API |
-| PWA Offline Caching & Subscribers/Signups Inbox | ✅ **Live** | Workbox service worker + optional Resend email alerts |
-| Full PostgreSQL Query Engine (All-India Scale) | 🚧 **Planned** | Schema ready (`pg_trgm` + RLS); migrating from hybrid JSON reads |
-| Server-Side Image Variant Pipeline (`thumb` / `card` / `hero`) | 🚧 **Planned** | Automated WebP compression & S3/R2 CDN delivery |
-| Dynamic SSR Open Graph Cards & `news-sitemap.xml` | 🚧 **Planned** | Per-article social previews & 48h Google News feed |
-| Interactive Digital E-Paper Viewer & AI News Assistant | 🚧 **Planned** | Feature-flagged for upcoming national release |
+### Frontend Component & State Flow
+- **Root Shell (`AppProvider` + `SmoothScrollProvider`):** Centralizes theme, bilingual UI dictionary (`en` / `hi`), reader typography variables, bookmarks, and in-memory session state (`authToken`, `readerToken`, `applicantToken`).
+- **Public-Only Motion Layer:** Lenis smooth scrolling (`gsap.ticker` clock) and GSAP `ScrollTrigger` reveals run strictly on public reader routes and are bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, `/login`, and when `prefers-reduced-motion: reduce` is active.
+- **Admin Workspace Shell:** Strictly capped at 6 top-level workspaces (*Overview*, *Newsroom*, *Media & Ticker*, *Job Applications*, *Website Editor*, *Settings & Team*) with URL `?tab=` persistence.
 
 ---
 
-## 🏗️ Technology Stack
+## 5. Editorial Workflow & Role-Based Access
+
+### B. Editorial Publishing Pipeline
+
+```mermaid
+flowchart LR
+    J["Journalist<br/>(Write Story + HI/EN Translate)"] --> D["DRAFT"]
+    D -->|Submit| R["PENDING_REVIEW"]
+    R -->|Needs Edits| C["CHANGES_REQUESTED"]
+    C --> D
+    R -->|Manager / Editor Approval| S["SCHEDULED<br/>(IST Cron Tick)"]
+    R -->|Immediate Publish| P["PUBLISHED"]
+    S --> P
+    P --> L["Public Broadsheet<br/>(RSS + Sitemap + Ticker)"]
+    P -->|Retire| A["ARCHIVED"]
+```
+
+### C. Role-Based Access Control (RBAC)
 
 <div align="center">
-
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite_8-646CFF?style=flat-square&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP_ScrollTrigger-88CE02?style=flat-square&logo=greensock&logoColor=black)
-
+  <img src="assets/rbac-matrix.svg" alt="Role-Based Access Control Matrix" width="100%" />
 </div>
 
-- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7, GSAP + ScrollTrigger, Lenis, Embla Carousel, Lucide Icons, Workbox PWA.
-- **Backend & Validation:** Node.js, Express, Zod shared schemas, `scrypt` + `timingSafeEqual` auth, magic-byte file upload validation.
-- **Database & Cloud Plan:** Hybrid atomic JSON + PostgreSQL (`pgcrypto`, `pg_trgm`, Row-Level Security) with S3-compatible object storage.
+---
+
+## 6. Database Architecture & ER Model
+
+### D. Entity-Relationship Model
+
+> **Implementation Honesty Note:** Currently, runtime reads and writes operate against an atomic JSON state store, while `server/schema.sql` defines the relational PostgreSQL + Row-Level Security (RLS) schema with optional asynchronous write-mirroring via InsForge. Full PostgreSQL read/query cutover is **Planned** for All-India scale.
+
+```mermaid
+erDiagram
+    USERS ||--o{ SESSIONS : "authenticates"
+    USERS ||--o{ ARTICLES : "authors"
+    USERS ||--o{ AUDIT_LOG : "records"
+    CATEGORIES ||--o{ ARTICLES : "categorizes"
+    MEDIA ||--o{ ARTICLES : "illustrates"
+    ARTICLES }o--o{ LAYOUT_STATE : "booked into slots"
+
+    USERS {
+        text id PK
+        text user_id UK
+        text role
+        boolean is_active
+        boolean can_publish_direct
+    }
+    SESSIONS {
+        text token_hash PK
+        text user_id FK
+        timestamptz expires_at
+        timestamptz revoked_at
+    }
+    CATEGORIES {
+        text id PK
+        text slug UK
+        text name_hi
+        text name_en
+        text color_hex
+    }
+    ARTICLES {
+        text id PK
+        text slug UK
+        text title
+        jsonb blocks
+        text category_id FK
+        text region_tag
+        text language
+        text author_id FK
+        text status
+        bigint view_count
+    }
+    MEDIA {
+        text id PK
+        text uploader_id
+        text storage_provider
+        text url
+        text mime
+    }
+    LAYOUT_STATE {
+        text page_key PK
+        int draft_version
+        int live_version
+        jsonb draft_sections
+        jsonb live_sections
+    }
+    OPINIONS {
+        text id PK
+        text status
+        text message
+    }
+    NEWSLETTER_SUBSCRIBERS {
+        text id PK
+        text email UK
+    }
+    AUDIT_LOG {
+        text id PK
+        text actor_user_id FK
+        text action
+        text entity_type
+    }
+```
 
 ---
 
-## 📈 Architecture & All-India Scale
+## 7. Technology Stack & Feature Matrix
 
-Do Record is architected to evolve from a fast single-node deployment into an **All-India high-volume newsroom platform** supporting **hundreds of daily articles and 100,000+ records annually**:
+### Core Technologies
 
-- **[System Architecture & Database Plan](docs/ARCHITECTURE_AND_DATABASE.md)** — Component topology, PostgreSQL schema, `pg_trgm` bilingual search, and horizontal scaling roadmap.
-- **[Features & Product Roadmap](docs/FEATURES_AND_ROADMAP.md)** — Complete breakdown of live capabilities and upcoming national-scale milestones.
-- **[Design System & UX Principles](docs/DESIGN_AND_UX.md)** — Editorial color tokens, Devanagari typography rules, and motion accessibility.
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,nodejs,express,postgres,git&theme=dark" alt="Technology Stack Icons" />
+</div>
+
+<br />
+
+| Layer | Stack | Role |
+| :--- | :--- | :--- |
+| **Frontend UI** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 | SPA broadsheet, role dashboards, and Visual Website Studio |
+| **Motion & Media** | GSAP (`ScrollTrigger`), Lenis, Embla Carousel, Lucide React | Public scroll reveals, curved inertial carousel, iconography |
+| **Backend & Validation** | Node.js, Express, `tsx`, Zod | REST APIs, CSRF & rate limiting, magic-byte upload checks, RSS/Sitemap |
+| **PWA & Browser APIs** | Workbox (`vite-plugin-pwa`), Web Speech API | Offline news caching and bilingual Hindi/English audio narration |
+| **Database Plan** | Hybrid JSON + PostgreSQL (`pgcrypto`, `pg_trgm`, RLS) | Current local/hybrid store; planned full Postgres read/write scale |
+
+### Implemented vs. Partially Implemented vs. Planned
+
+| Feature / Component | Status | Technical Reality |
+| :--- | :---: | :--- |
+| Bilingual Broadsheet, District Hubs, Search & IST Archive | **Implemented** | Live in React SPA + Express REST APIs |
+| Visual Website Studio (Draft, Publish, Seat Booking, Revert) | **Implemented** | Click-to-edit canvas + inspector backed by `layout_state` |
+| 4-Role Staff Auth, Unified Login & Recruitment Desk | **Implemented** | `scrypt` + `timingSafeEqual`, `HttpOnly` cookie + CSRF guard |
+| Curved Visual Carousel, Web Stories, Videos/Reels & TTS | **Implemented** | Image + muted looping video clips + Web Speech API |
+| PWA Service Worker & Subscribers/Signups Inbox | **Implemented** | Workbox caching + optional Resend email forwarding |
+| PostgreSQL + S3 Persistence (`InsForge`) | **Partial** | SQL schema & write-mirror adapter exist; runtime reads still use JSON |
+| AI News Assistant (`@google/genai`) | **Partial** | Toggleable chat widget uses deterministic keyword search, not LLM |
+| Full PostgreSQL Query Engine & Image Variant CDN | **Planned** | Required for 100,000+ annual records & All-India traffic |
+| Dynamic SSR Open Graph Meta & Digital E-Paper Viewer | **Planned** | Per-article crawler meta injection & multi-edition e-paper |
 
 ---
 
-## 👥 Contributors
+## 8. Performance, Security & All-India Scalability
 
-| Contributor | Role / GitHub |
+### Security Controls (Implemented)
+- **Password & Session Hygiene:** Salted Node `crypto.scrypt` hashes verified with `crypto.timingSafeEqual`; `HttpOnly` staff session cookies (`SameSite=None; Secure; Partitioned` on HTTPS, `SameSite=Lax` locally) with CSRF `X-Requested-With` / same-origin checks; zero tokens stored in `localStorage`.
+- **Upload & Embed Safety:** Server-side magic-byte inspection for images (`JPEG`, `PNG`, `WebP`), videos (`MP4`, `WebM`), and resumes (`PDF`, `DOCX`, `DOC` served with `Content-Disposition: attachment`); allowlisted embed domains (`youtube-nocookie.com`, `instagram.com`, `facebook.com`).
+
+### E. Target Deployment & All-India Scaling Architecture
+
+```mermaid
+flowchart TB
+    R["All-India Readers<br/>(Web &amp; Mobile PWA)"] --> CDN["Edge CDN &amp; WAF<br/>[Planned]"]
+    CDN --> FE["Frontend &amp; SSR Meta Gateway<br/>(React 19 + Vite + Express)"]
+    FE --> CACHE["Redis Response Cache<br/>&amp; Distributed Rate Limiter [Planned]"]
+    FE --> DB["Managed PostgreSQL<br/>(pg_trgm + Indexed Cursor Pagination) [Planned]"]
+    FE --> OBJ["S3 / Cloudflare R2<br/>(WebP Image Variants + Clips) [Planned]"]
+```
+
+To scale reliably to **hundreds of daily articles and 100,000+ annual records across India**:
+- **Indexed PostgreSQL Queries:** Replace in-memory JSON array scans with composite indexes on `(status, published_at DESC)` and `(category_id, status, published_at DESC)`, plus `pg_trgm` GIN indexes for bilingual Hindi/Latin search.
+- **Pre-Generated WebP Variants:** Derive `thumb`, `card`, and `hero` sizes on upload and serve via S3/R2 + CDN.
+- **Route-Level Code Splitting & SSR Meta:** Lazy-load admin studio bundles and inject per-article Open Graph tags server-side for social sharing and Google News (`news-sitemap.xml`).
+
+---
+
+## 9. Development Roadmap & Supporting Docs
+
+| Document | Focus |
 | :--- | :--- |
-| **Pranav Raj Sahu** | Lead Architect & Founder — [@pranavsahu005](https://github.com/pranavsahu005) |
-| **Futures17** | Contributor — [@futures17](https://github.com/futures17) |
-| **Aarush** | Contributor — [@aarushxox](https://github.com/aarushxox) |
+| [Features & Product Roadmap](docs/FEATURES_AND_ROADMAP.md) | Detailed live capabilities, recruitment workflow, and phased national roadmap |
+| [Architecture & Database Plan](docs/ARCHITECTURE_AND_DATABASE.md) | Component architecture, PostgreSQL schema design, indexing, and scaling strategy |
+| [Design System & UX Principles](docs/DESIGN_AND_UX.md) | Editorial palette tokens, Devanagari typography ergonomics, and motion accessibility |
 
 ---
 
-## 🌐 Founder & Ecosystem
+## 10. Contributors, Founder & Ecosystem
 
-Built within the **Hexatom / Aronar AI** product ecosystem by **Pranav Raj Sahu**:
+### Contributors
+
+| Contributor | GitHub Profile |
+| :--- | :--- |
+| **Pranav Raj Sahu** | [@pranavsahu005](https://github.com/pranavsahu005) |
+| **Futures17** | [@futures17](https://github.com/futures17) |
+| **Aarush** | [@aarushxox](https://github.com/aarushxox) |
+
+### Founder & Ecosystem
 
 | Category | Links |
 | :--- | :--- |
 | **Founder Profile** | [Portfolio](https://pranav005-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/pranav-sahu-bb86b8234) · [Devpost](https://devpost.com/pranavsahu005) · [Instagram](https://www.instagram.com/the_future_of_explainer) |
-| **Product Ecosystem** | [Hexatom](https://hexatom-org.vercel.app/) · [Aronar AI](https://aronar-ai.vercel.app/) · [Wear Tome](https://weartome.in/) |
-| **Inquiries** | `editorial@dorecord.in` · `https://dorecord.in` |
+| **Hexatom & Aronar AI Ecosystem** | [Hexatom](https://hexatom-org.vercel.app/) · [Aronar AI](https://aronar-ai.vercel.app/) · [Wear Tome](https://weartome.in/) |
+| **Commercial & Product Inquiries** | `editorial@dorecord.in` · `https://dorecord.in` |
 
 ---
 
-## 📄 Copyright & Licensing
+## 11. Copyright & Licensing
 
 **Copyright © 2026 Pranav Raj Sahu · Hexatom Team / Aronar AI. All Rights Reserved.**
 
-This is a proprietary commercial product showcase. No open-source license (including MIT) is granted for the underlying application source code. For commercial licensing or custom All-India newsroom deployments, contact `editorial@dorecord.in`.
+This repository is a proprietary commercial product showcase. No open-source license (including MIT) is granted for the underlying application source code, design assets, or newsroom workflows. For commercial licensing, enterprise newsroom deployments, or partnership inquiries, contact `editorial@dorecord.in`.

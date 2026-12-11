@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Do Record Product Feature Map">
+  <rect width="1200" height="380" rx="14" fill="#0F1117"/>
+  <text x="40" y="46" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FAF9F6">
+    PRODUCT FEATURE MAP — UNIFIED NEWSROOM PLATFORM
+  </text>
+  <line x1="40" y1="64" x2="1160" y2="64" stroke="#262934" stroke-width="1.5"/>
+
+  <!-- Card 1: Public Reader -->
+  <g transform="translate(40, 88)">
+    <rect width="265" height="256" rx="12" fill="#171A23" stroke="#2B3040" stroke-width="1.5"/>
+    <rect width="265" height="6" rx="3" fill="#E5484D"/>
+    <text x="20" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FAF9F6">Public Broadsheet</text>
+    <text x="20" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#97C2EC">Mobile-First Reader UX</text>
+    <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#D4D4D8">
+      <text x="20" y="96">• Bilingual EN &amp; Hindi UI</text>
+      <text x="20" y="122">• Light &amp; Dark Themes</text>
+      <text x="20" y="148">• Curved Visual Carousel</text>
+      <text x="20" y="174">• Audio Narration (TTS)</text>
+      <text x="20" y="200">• Weather, AQI &amp; Bookmarks</text>
+      <text x="20" y="226">• Offline PWA &amp; RSS/Sitemap</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Visual Studio -->
+  <g transform="translate(325, 88)">
+    <rect width="265" height="256" rx="12" fill="#171A23" stroke="#2B3040" stroke-width="1.5"/>
+    <rect width="265" height="6" rx="3" fill="#97C2EC"/>
+    <text x="20" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FAF9F6">Visual Website Studio</text>
+    <text x="20" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#97C2EC">No-Code Layout Control</text>
+    <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#D4D4D8">
+      <text x="20" y="96">• Click-to-Edit Live Canvas</text>
+      <text x="20" y="122">• Desktop &amp; Mobile Preview</text>
+      <text x="20" y="148">• Seat-Booking Story Picker</text>
+      <text x="20" y="174">• Draft, Publish &amp; Discard</text>
+      <text x="20" y="200">• Version History &amp; Revert</text>
+      <text x="20" y="226">• Font Studio &amp; Presets</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Newsroom CRM -->
+  <g transform="translate(610, 88)">
+    <rect width="265" height="256" rx="12" fill="#171A23" stroke="#2B3040" stroke-width="1.5"/>
+    <rect width="265" height="6" rx="3" fill="#E8BC5A"/>
+    <text x="20" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FAF9F6">Editorial &amp; Hiring CRM</text>
+    <text x="20" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#E8BC5A">6-Workspace Operations</text>
+    <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#D4D4D8">
+      <text x="20" y="96">• 4-Role Staff RBAC</text>
+      <text x="20" y="122">• Draft → Review → Publish</text>
+      <text x="20" y="148">• HI ↔ EN Auto-Translation</text>
+      <text x="20" y="174">• Job Portal &amp; Resume Check</text>
+      <text x="20" y="200">• 1-Click Journalist Promotion</text>
+      <text x="20" y="226">• Subscribers &amp; Signups Inbox</text>
+    </g>
+  </g>
+
+  <!-- Card 4: Multimedia & Security -->
+  <g transform="translate(895, 88)">
+    <rect width="265" height="256" rx="12" fill="#171A23" stroke="#2B3040" stroke-width="1.5"/>
+    <rect width="265" height="6" rx="3" fill="#4CAF7A"/>
+    <text x="20" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FAF9F6">Multimedia &amp; Security</text>
+    <text x="20" y="60" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#4CAF7A">Production Guardrails</text>
+    <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#D4D4D8">
+      <text x="20" y="96">• Breaking Ticker &amp; Trending</text>
+      <text x="20" y="122">• Web Stories &amp; Video/Reels</text>
+      <text x="20" y="148">• scrypt + timingSafeEqual</text>
+      <text x="20" y="174">• HttpOnly Cookies + CSRF</text>
+      <text x="20" y="200">• Magic-Byte Upload Checks</text>
+      <text x="20" y="226">• Brute-Force Lockout &amp; Audit</text>
+    </g>
+  </g>
+</svg>

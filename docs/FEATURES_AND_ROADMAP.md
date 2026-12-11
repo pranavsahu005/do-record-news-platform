@@ -1,29 +1,42 @@
 # Features & Product Roadmap — All-India News Management Platform
 
-**Do Record** (`dorecord.in`) is engineered as an **All-India Digital News Management Platform & Newsroom CRM**, supporting national desks, state/district bureaus, and bilingual (English & Hindi Devanagari) publishing from a single unified control plane.
+[Back to Showcase Overview](../README.md) · [Architecture & Database Plan](ARCHITECTURE_AND_DATABASE.md) · [Design System & UX](DESIGN_AND_UX.md)
+
+**Do Record** (`dorecord.in`) is engineered as an **All-India Digital News Management Platform & Newsroom CRM**, uniting public broadsheet publishing, a no-code Visual Website Studio, multimedia storytelling, and newsroom recruitment in one platform.
 
 ---
 
-## Implemented Capabilities (Live)
+## 1. Implemented Features (Verified in Production Codebase)
 
-### 1. Public News Platform
-- **Layout-Driven Broadsheet:** Hero Lead Bento, Desk Dispatches, Curved-Mask Visual Carousel (images + muted looping clips), Trending `#01–#10`, Regional/District Feeds, Web Stories strip, Video Reports, and Instagram Reels.
-- **Article Reader:** Canonical `/news/:slug` and `/article/:slug` routes, 5-star reader ratings, cloud-synced bookmarks, reading progress bar, reader typography controls, and bilingual Hindi/English Web Speech API audio narration (TTS).
-- **Weather & AQI Widget:** Live weather, humidity, wind, AQI badge, and 3-day forecast with city switching.
-- **Discovery & Syndication:** Full-text search, IST date archive, RSS feed (`/rss.xml`), and XML sitemap (`/sitemap.xml`).
-- **PWA Offline Support:** Installable web app with Workbox caching and offline reading fallback.
+### Public Reader Experience
+- **Layout-Driven Broadsheet (`/`):** Hero Lead Bento, Desk Dispatches, Curved-Mask Inertial Visual Carousel (supporting images and muted looping clips), Trending `#01–#10`, regional/district hubs, Web Stories strip, Video Reports, and Instagram Reels.
+- **Article Reader (`/news/:slug`, `/article/:slug`):** Canonical article routes with 5-star reader ratings, cloud-synced bookmarks, reading progress hairline, reader typography controls (font size, line spacing, reading surface tint), and bilingual Hindi/English Web Speech API audio narration (TTS).
+- **Weather & AQI Widget:** Live weather, humidity, wind, AQI classification, and 3-day forecast via `/api/weather` with city switching and offline fallback.
+- **Discovery & Syndication:** Instant search (`/search`), IST date archive (`/archive`), RSS feed (`/rss.xml`), and XML sitemap (`/sitemap.xml`).
+- **PWA Offline Support:** Installable web app with Workbox caching (`NetworkFirst` for news APIs, `StaleWhileRevalidate` for media, `CacheFirst` for fonts) and offline fallback.
 
-### 2. Newsroom CMS & CRM
+### Newsroom CMS & CRM
 - **6-Workspace Editorial Shell:** Overview, Newsroom, Media & Ticker, Job Applications, Website Editor, and Settings & Team.
-- **Editorial Workflow:** `DRAFT` → `PENDING_REVIEW` → `CHANGES_REQUESTED` / `SCHEDULED` / `PUBLISHED` → `ARCHIVED` with revision history and HI↔EN translation assistance.
+- **Editorial Lifecycle:** `DRAFT` → `PENDING_REVIEW` → `CHANGES_REQUESTED` / `SCHEDULED` / `PUBLISHED` → `ARCHIVED` with revision history and HI↔EN translation assistance.
 - **Visual Website Studio:** Desktop & Mobile live preview canvas, clickable section & story-seat inspector, preset templates, draft autosave, and publish/revert controls.
 - **Recruitment & Audience CRM:** End-to-end Job Application & Journalist promotion desk (`/apply-job` → `/applicant` → 1-click promotion) plus Subscribers & Signups inbox with optional Resend email alerts.
 
 ---
 
-## Planned & Future Roadmap (All-India Scale)
+## 2. Partially Implemented Features
 
-1. **Full PostgreSQL Query Migration:** Transitioning reads and writes from the current hybrid JSON store to indexed PostgreSQL queries (`pg_trgm` trigram search + cursor pagination) to support hundreds of daily articles and 100,000+ annual records.
-2. **Server-Side Image Variant Pipeline:** Automated WebP compression and pre-generated `thumb`, `card`, and `hero` variants backed by S3 / Cloudflare R2 CDN delivery.
-3. **Dynamic SSR / Open Graph Meta Injection:** Per-article social preview cards for WhatsApp, Facebook, and Google News (`news-sitemap.xml`).
-4. **Interactive Digital E-Paper Viewer & AI News Assistant:** Feature-flagged modules for multi-edition e-paper reading and LLM-grounded editorial assistance.
+- **PostgreSQL + S3 Persistence (`InsForge`):** Relational SQL schema (`server/schema.sql`) and async write-mirroring exist, while runtime reads still use the local atomic JSON store.
+- **AI News Assistant:** The toggleable chat widget (`enableAiChatbot`, default `false`) is wired to deterministic keyword search rather than a live LLM.
+
+---
+
+## 3. Planned Roadmap (All-India Scale)
+
+| Priority | Initiative | Target Outcome |
+| :---: | :--- | :--- |
+| **P0** | Dynamic SSR Open Graph Meta Injection | Per-article crawler `<meta>` tags for WhatsApp, Facebook, and Google |
+| **P0** | Security Headers & Seed Hygiene | Production CSP/HSTS headers and `NODE_ENV`-gated starter accounts |
+| **P1** | Full PostgreSQL Read/Write Cutover | Indexed cursor pagination & `pg_trgm` bilingual search for 100,000+ records/year |
+| **P1** | Object Storage & Image Variant Pipeline | Pre-generated WebP `thumb` / `card` / `hero` variants on S3 / Cloudflare R2 |
+| **P2** | Modular Express Routers & Code Splitting | Domain-split backend routers and lazy-loaded admin studio bundles |
+| **P2** | Digital E-Paper Viewer & `news-sitemap.xml` | Multi-edition e-paper reader and 48-hour Google News XML feed |
