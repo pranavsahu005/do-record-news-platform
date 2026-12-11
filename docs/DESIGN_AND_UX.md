@@ -2,7 +2,7 @@
 
 ## Editorial Broadsheet Aesthetic
 
-Do Record pairs classic Indian newspaper hierarchy with a calm, modern reading surface:
+Do Record pairs classic Indian newspaper hierarchy with a calm, modern reading surface designed for both national and regional editions:
 
 - **Warm Newsprint Canvas (Light):** `#FAF9F6` background with `#F0EEE9` soft stone surfaces, `#D6D0C2` hairline rules, and `#1F1F23` charcoal ink (avoiding harsh `#000000`).
 - **Architectural Obsidian (Dark):** `#0B0C0E` canvas with `#15171A` elevated card surfaces and `#F0EEE9` warm off-white text.
