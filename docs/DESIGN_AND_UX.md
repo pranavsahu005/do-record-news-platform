@@ -30,6 +30,6 @@ Do Record pairs classic newspaper hierarchy with a calm, glare-free reading surf
 
 ## 3. Motion & Accessibility Invariants
 
-- **Public-Only Smooth Scroll:** Lenis smooth scrolling runs strictly on public reader routes (synced to a single `gsap.ticker` clock) and is bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, and `/login` for instant native form and table scrolling.
+- **Public-Only Smooth Scroll:** Lenis smooth scrolling runs strictly on public reader routes (synced to a single `gsap.ticker` clock alongside `ScrollTrigger` and the curved visual carousel, with `syncTouch: false` preserving natural mobile touch scrolling) and is bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, and `/login`.
 - **Scroll-Safe Layout Clipping:** Uses `overflow-x: clip` on `.public-shell-clip` rather than `overflow-x: hidden` on `html`/`body`, preserving `position: sticky` and GSAP `ScrollTrigger`.
-- **Reduced Motion Compliance:** `prefers-reduced-motion: reduce` automatically disables Lenis and GSAP animations.
+- **Authoritative Motion Preferences:** Respects OS `prefers-reduced-motion: reduce` in `auto` mode while supporting explicit persisted user overrides (`normal` / `reduced` / `auto` via the navigation drawer toggle or `?motion=` query parameter, including `respectReducedMotion: false` on Lenis when `normal` is selected).

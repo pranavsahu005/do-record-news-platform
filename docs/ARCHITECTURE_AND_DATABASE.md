@@ -10,27 +10,19 @@
 | --- | --- | --- |
 | **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 | Broadsheet SPA, role dashboards, and Visual Website Studio |
 | **Motion & Media** | GSAP (`ScrollTrigger`), Lenis, Embla Carousel, Lucide React | Public scroll choreography, inertial curved carousel, SVG icons |
-| **Backend** | Node.js, Express, `tsx`, Zod | REST APIs, `scrypt` auth, CSRF & rate limiting, magic-byte validation |
-| **PWA** | Workbox (`vite-plugin-pwa`) | Offline caching and installable mobile/desktop experience |
-| **Database** | Atomic JSON Store (current) + PostgreSQL Schema (`pgcrypto`, `pg_trgm`, RLS) | Hybrid persistence with planned full PostgreSQL cutover |
+| **Backend** | Cloudflare Workers, TypeScript, Zod | Modular edge REST APIs, PBKDF2-SHA256 auth, CSRF & D1 rate limiting, SSR Open Graph meta |
+| **Media CDN** | ImageKit | Signed direct uploads, WebP compression, responsive `srcset`, editorial watermarking |
+| **PWA** | Workbox (`vite-plugin-pwa`) | Offline caching (uncached HTML for instant updates) and installable mobile/desktop experience |
+| **Database** | Cloudflare D1 (SQLite Edge + FTS5) | Edge relational database with full-text search, audit trail, and cron maintenance |
 
 ---
 
-## 2. Current vs. Planned Data Architecture
+## 2. Production Data Architecture
 
-### Current Runtime Flow
-- Express (`server.ts`) serves both the Vite/static client and REST APIs.
-- Runtime state is held in memory and persisted atomically to JSON, with optional asynchronous write-mirroring to InsForge PostgREST/S3.
-
-### Planned All-India PostgreSQL Architecture
-To support **hundreds of daily articles** and **100,000+ annual records** across national, state, and district desks:
-
-1. **Indexed Relational Reads & Writes:**
-   - Composite indexes on `articles(status, published_at DESC)` and `articles(category_id, status, published_at DESC)` for fast cursor pagination.
-   - `pg_trgm` GIN index on `articles(title gin_trgm_ops)` for fast Hindi Devanagari and Latin transliteration search.
-2. **Row-Level Security (RLS):** Enabled on core public tables (`articles`, `categories`, `layout_state`).
-3. **Media & CDN Pipeline:** Offload uploads from local disk to S3 / Cloudflare R2 with pre-generated WebP variants (`thumb`, `card`, `hero`) behind an edge CDN.
-4. **Horizontal Compute Scaling:** Move rate-limiting buckets and response caching (`/api/home`) to Redis so multiple stateless Node.js instances can run behind a load balancer.
+### Edge Runtime Flow
+- Cloudflare Workers serves modular REST APIs (`/api/*`), dynamic SSR metadata (`/news/:slug`, `/article/:slug`), syndication feeds (`/rss.xml`, `/sitemap.xml`, `/news-sitemap.xml`), and static SPA assets via Cloudflare Assets.
+- Cloudflare D1 stores articles, FTS5 search index, categories, regional editions, users, sessions, recovery codes, layouts, media registry, recruitment applications, and audit logs.
+- Scheduled Cloudflare Cron triggers publish scheduled dispatches every 10 minutes and run daily maintenance checks without deleting editorial history.
 
 ---
 

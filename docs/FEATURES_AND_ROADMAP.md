@@ -12,31 +12,19 @@
 - **Layout-Driven Broadsheet (`/`):** Hero Lead Bento, Desk Dispatches, Curved-Mask Inertial Visual Carousel (supporting images and muted looping clips), Trending `#01–#10`, regional/district hubs, Web Stories strip, Video Reports, and Instagram Reels.
 - **Article Reader (`/news/:slug`, `/article/:slug`):** Canonical article routes with 5-star reader ratings, cloud-synced bookmarks, reading progress hairline, reader typography controls (font size, line spacing, reading surface tint), and bilingual Hindi/English Web Speech API audio narration (TTS).
 - **Weather & AQI Widget:** Live weather, humidity, wind, AQI classification, and 3-day forecast via `/api/weather` with city switching and offline fallback.
-- **Discovery & Syndication:** Instant search (`/search`), IST date archive (`/archive`), RSS feed (`/rss.xml`), and XML sitemap (`/sitemap.xml`).
-- **PWA Offline Support:** Installable web app with Workbox caching (`NetworkFirst` for news APIs, `StaleWhileRevalidate` for media, `CacheFirst` for fonts) and offline fallback.
+- **Discovery & Syndication:** Instant FTS5 search (`/search`), IST date archive (`/archive`), RSS feed (`/rss.xml`), XML sitemap (`/sitemap.xml`), Google News sitemap (`/news-sitemap.xml`), and server-injected Open Graph metadata (`/news/:slug`).
+- **PWA Offline Support:** Installable web app with Workbox caching (`NetworkFirst` for news APIs, `StaleWhileRevalidate` for media, `CacheFirst` for fonts, uncached HTML navigation for immediate updates) and offline fallback.
 
 ### Newsroom CMS & CRM
-- **6-Workspace Editorial Shell:** Overview, Newsroom, Media & Ticker, Job Applications, Website Editor, and Settings & Team.
-- **Editorial Lifecycle:** `DRAFT` → `PENDING_REVIEW` → `CHANGES_REQUESTED` / `SCHEDULED` / `PUBLISHED` → `ARCHIVED` with revision history and HI↔EN translation assistance.
-- **Visual Website Studio:** Desktop & Mobile live preview canvas, clickable section & story-seat inspector, preset templates, draft autosave, and publish/revert controls.
-- **Recruitment & Audience CRM:** End-to-end Job Application & Journalist promotion desk (`/apply-job` → `/applicant` → 1-click promotion) plus Subscribers & Signups inbox with optional Resend email alerts.
+- **6-Workspace Editorial Shell:** Overview, Newsroom, Media & Ticker, Job Applications, Website Editor, and Settings & Team (with permanent editorial retention and ZIP backup export).
+- **Editorial Lifecycle:** `DRAFT` -> `PENDING_REVIEW` -> `CHANGES_REQUESTED` / `SCHEDULED` / `PUBLISHED` -> `ARCHIVED` with revision history and HI<->EN translation assistance.
+- **ImageKit Media Pipeline:** Direct signed upload intents, client-side WebP optimization, responsive `srcset` delivery, and centralized editorial watermarking.
+- **Visual Website Studio:** Desktop & Mobile live preview canvas, clickable section & story-seat inspector, Manual Placement Room, preset templates, draft autosave, and publish/revert controls.
+- **Recruitment & Audience CRM:** End-to-end Job Application & Journalist promotion desk (`/apply-job` -> `/applicant` -> 1-click promotion) plus Subscribers & Signups inbox with optional Resend email alerts.
 
 ---
 
-## 2. Partially Implemented Features
+## 2. Opt-In & Future Capabilities
 
-- **PostgreSQL + S3 Persistence (`InsForge`):** Relational SQL schema (`server/schema.sql`) and async write-mirroring exist, while runtime reads still use the local atomic JSON store.
-- **AI News Assistant:** The toggleable chat widget (`enableAiChatbot`, default `false`) is wired to deterministic keyword search rather than a live LLM.
-
----
-
-## 3. Planned Roadmap (All-India Scale)
-
-| Priority | Initiative | Target Outcome |
-| :---: | :--- | :--- |
-| **P0** | Dynamic SSR Open Graph Meta Injection | Per-article crawler `<meta>` tags for WhatsApp, Facebook, and Google |
-| **P0** | Security Headers & Seed Hygiene | Production CSP/HSTS headers and `NODE_ENV`-gated starter accounts |
-| **P1** | Full PostgreSQL Read/Write Cutover | Indexed cursor pagination & `pg_trgm` bilingual search for 100,000+ records/year |
-| **P1** | Object Storage & Image Variant Pipeline | Pre-generated WebP `thumb` / `card` / `hero` variants on S3 / Cloudflare R2 |
-| **P2** | Modular Express Routers & Code Splitting | Domain-split backend routers and lazy-loaded admin studio bundles |
-| **P2** | Digital E-Paper Viewer & `news-sitemap.xml` | Multi-edition e-paper reader and 48-hour Google News XML feed |
+- **AI News Assistant:** The toggleable chat widget (`enableAiChatbot`, default `false`) uses deterministic D1-grounded search so no unverified LLM claims are emitted.
+- **Digital E-Paper Viewer:** Multi-edition PDF/page e-paper reader planned for future expansion.

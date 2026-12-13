@@ -6,7 +6,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-All--India%20News%20CMS%20%26%20CRM-B91C1C?style=for-the-badge)](docs/FEATURES_AND_ROADMAP.md)
 [![Bilingual](https://img.shields.io/badge/Bilingual-English%20%2B%20Hindi%20Devanagari-5C1628?style=for-the-badge)](docs/DESIGN_AND_UX.md)
-[![Architecture](https://img.shields.io/badge/Architecture-React%2019%20%2B%20Express%20%2B%20PostgreSQL%20Plan-1F1F23?style=for-the-badge)](docs/ARCHITECTURE_AND_DATABASE.md)
+[![Architecture](https://img.shields.io/badge/Architecture-React%2019%20%2B%20Cloudflare%20Workers%20%2B%20D1-1F1F23?style=for-the-badge)](docs/ARCHITECTURE_AND_DATABASE.md)
 [![License](https://img.shields.io/badge/License-Commercial%20Proprietary-9E1B32?style=for-the-badge)](#-copyright--licensing)
 
 <br />
@@ -110,17 +110,16 @@ All screenshots below are captured directly from the live Do Record broadsheet a
 
 ```mermaid
 flowchart LR
-    U["Public Readers & Staff<br/>(Desktop / Mobile PWA)"] -->|HTTPS + HttpOnly Cookie / Bearer| E["Express API &amp; Static Gateway<br/>(CSRF Guard + Rate Limiter + Zod)"]
-    E -->|Public Feeds &amp; Search| P["Public REST Endpoints<br/>/api/home, /api/articles, /api/weather"]
-    E -->|Role-Scoped Mutations| A["Admin &amp; Hiring REST APIs<br/>/api/admin/*, /api/jobs/*"]
-    E -->|Current Runtime Reads/Writes| J["Atomic JSON Store<br/>(Single-Node Persistence)"]
-    E -.->|Optional Write Mirror| I["InsForge PostgREST + S3<br/>(Schema &amp; RLS Ready)"]
+    U["Public Readers & Staff<br/>(Desktop / Mobile PWA)"] -->|HTTPS + HttpOnly Cookie / Bearer| W["Cloudflare Workers Edge Gateway<br/>(CSRF Guard + Rate Limiter + SSR Meta)"]
+    W -->|Static Assets & SPA| A["Cloudflare Assets<br/>(React 19 + Workbox PWA)"]
+    W -->|Edge SQL + FTS5 Search| D["Cloudflare D1 Database<br/>(Stories, RBAC, Layout, Audit)"]
+    W -->|Signed Upload Intents & Transforms| IK["ImageKit Media CDN<br/>(WebP + Responsive Srcset + Watermark)"]
 ```
 
 ### Frontend Component & State Flow
-- **Root Shell (`AppProvider` + `SmoothScrollProvider`):** Centralizes theme, bilingual UI dictionary (`en` / `hi`), reader typography variables, bookmarks, and in-memory session state (`authToken`, `readerToken`, `applicantToken`).
-- **Public-Only Motion Layer:** Lenis smooth scrolling (`gsap.ticker` clock) and GSAP `ScrollTrigger` reveals run strictly on public reader routes and are bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, `/login`, and when `prefers-reduced-motion: reduce` is active.
-- **Admin Workspace Shell:** Strictly capped at 6 top-level workspaces (*Overview*, *Newsroom*, *Media & Ticker*, *Job Applications*, *Website Editor*, *Settings & Team*) with URL `?tab=` persistence.
+- **Root Shell (`AppProvider` + `SmoothScrollProvider`):** Centralizes theme (`light` / `dark`), bilingual UI dictionary (`en` / `hi`), reader typography variables, bookmarks, and in-memory session state (`authToken`, `readerToken`, `applicantToken`).
+- **Public-Only Motion Layer:** Lenis smooth scrolling (`respectReducedMotion: false` when explicitly enabled, `syncTouch: false` for native mobile touch), GSAP `ScrollTrigger` reveals, and the curved visual carousel run on one synchronized `gsap.ticker` clock on public routes while remaining bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, `/login`, and when reduced motion is active (`auto` / `normal` / `reduced` persisted preferences).
+- **Admin Workspace Shell:** Role-scoped workspaces (*Overview*, *Newsroom*, *Media & Ticker*, *Job Applications*, *Website Editor*, *Settings & Team*) with URL `?tab=` persistence, Manual Placement Room, and permanent editorial retention.
 
 ---
 
@@ -153,7 +152,7 @@ flowchart LR
 
 ### D. Entity-Relationship Model
 
-> **Implementation Honesty Note:** Currently, runtime reads and writes operate against an atomic JSON state store, while `server/schema.sql` defines the relational PostgreSQL + Row-Level Security (RLS) schema with optional asynchronous write-mirroring via InsForge. Full PostgreSQL read/query cutover is **Planned** for All-India scale.
+> **Production Edge Architecture:** Do Record runs on **Cloudflare Workers + Cloudflare D1 (SQLite Edge + FTS5)** with **Cloudflare Static Assets** and **ImageKit CDN** for direct signed uploads, WebP delivery, responsive `srcset` sizing, and centralized editorial watermarking.
 
 ```mermaid
 erDiagram
@@ -242,42 +241,41 @@ erDiagram
 | Layer | Stack | Role |
 | :--- | :--- | :--- |
 | **Frontend UI** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 | SPA broadsheet, role dashboards, and Visual Website Studio |
-| **Motion & Media** | GSAP (`ScrollTrigger`), Lenis, Embla Carousel, Lucide React | Public scroll reveals, curved inertial carousel, iconography |
-| **Backend & Validation** | Node.js, Express, `tsx`, Zod | REST APIs, CSRF & rate limiting, magic-byte upload checks, RSS/Sitemap |
-| **PWA & Browser APIs** | Workbox (`vite-plugin-pwa`), Web Speech API | Offline news caching and bilingual Hindi/English audio narration |
-| **Database Plan** | Hybrid JSON + PostgreSQL (`pgcrypto`, `pg_trgm`, RLS) | Current local/hybrid store; planned full Postgres read/write scale |
+| **Motion & Media** | GSAP (`ScrollTrigger`), Lenis, Embla Carousel, Lucide React | Public scroll reveals, unified `gsap.ticker` clock, curved inertial carousel, iconography |
+| **Edge Backend & Validation** | Cloudflare Workers, Cloudflare Assets, Zod | Modular edge REST APIs, SSR Open Graph meta, CSRF & D1 rate limiting, RSS/Sitemap/News Sitemap |
+| **Edge Database & Search** | Cloudflare D1 (SQLite Edge + FTS5) | Relational stories, RBAC, sessions, layouts, media registry, audit log, and scheduled cron jobs |
+| **Media CDN & PWA** | ImageKit CDN, Workbox (`vite-plugin-pwa`), Web Speech API | Direct signed WebP uploads, editorial watermarking, offline caching, and bilingual audio narration |
 
-### Implemented vs. Partially Implemented vs. Planned
+### Implemented vs. Planned Capabilities
 
 | Feature / Component | Status | Technical Reality |
 | :--- | :---: | :--- |
-| Bilingual Broadsheet, District Hubs, Search & IST Archive | **Implemented** | Live in React SPA + Express REST APIs |
-| Visual Website Studio (Draft, Publish, Seat Booking, Revert) | **Implemented** | Click-to-edit canvas + inspector backed by `layout_state` |
-| 4-Role Staff Auth, Unified Login & Recruitment Desk | **Implemented** | `scrypt` + `timingSafeEqual`, `HttpOnly` cookie + CSRF guard |
-| Curved Visual Carousel, Web Stories, Videos/Reels & TTS | **Implemented** | Image + muted looping video clips + Web Speech API |
-| PWA Service Worker & Subscribers/Signups Inbox | **Implemented** | Workbox caching + optional Resend email forwarding |
-| PostgreSQL + S3 Persistence (`InsForge`) | **Partial** | SQL schema & write-mirror adapter exist; runtime reads still use JSON |
-| AI News Assistant (`@google/genai`) | **Partial** | Toggleable chat widget uses deterministic keyword search, not LLM |
-| Full PostgreSQL Query Engine & Image Variant CDN | **Planned** | Required for 100,000+ annual records & All-India traffic |
-| Dynamic SSR Open Graph Meta & Digital E-Paper Viewer | **Planned** | Per-article crawler meta injection & multi-edition e-paper |
+| Bilingual Broadsheet, District Hubs, Search & IST Archive | **Implemented** | Live in React SPA + Cloudflare Workers & D1 FTS5 |
+| Visual Website Studio (Visual, Sections, Manual Placement Room) | **Implemented** | Click-to-edit canvas + inspector backed by `layout_state` with optimistic locking & revert |
+| 4-Role Staff Auth, Unified Login, Recovery Codes & Recruitment Desk | **Implemented** | PBKDF2-SHA256 auth, `HttpOnly` cookie + CSRF guard, single-use recovery codes |
+| Curved Visual Carousel, Web Stories, Videos/Reels & TTS | **Implemented** | `gsap.ticker` glide + Embla touch-safe carousels + Web Speech API |
+| ImageKit Direct Upload, WebP Variants & Editorial Watermarking | **Implemented** | Signed upload intents, responsive `srcset`, centralized `do-record-in.webp` overlay |
+| Dynamic SSR Open Graph Meta, `rss.xml`, `sitemap.xml` & `news-sitemap.xml` | **Implemented** | Edge HTML meta/JSON-LD injection + 48-hour Google News XML feed |
+| PWA Service Worker & Subscribers/Signups Inbox | **Implemented** | Workbox caching (uncached HTML for instant updates) + optional Resend email alerts |
+| AI News Assistant | **Opt-In / Off by Default** | Toggleable chat widget grounded in published D1 stories (`enableAiChatbot` default `false`) |
+| Digital E-Paper Viewer | **Planned** | Multi-edition PDF/page e-paper reader for post-launch phase |
 
 ---
 
 ## 8. Performance, Security & All-India Scalability
 
 ### Security Controls (Implemented)
-- **Password & Session Hygiene:** Salted Node `crypto.scrypt` hashes verified with `crypto.timingSafeEqual`; `HttpOnly` staff session cookies (`SameSite=None; Secure; Partitioned` on HTTPS, `SameSite=Lax` locally) with CSRF `X-Requested-With` / same-origin checks; zero tokens stored in `localStorage`.
-- **Upload & Embed Safety:** Server-side magic-byte inspection for images (`JPEG`, `PNG`, `WebP`), videos (`MP4`, `WebM`), and resumes (`PDF`, `DOCX`, `DOC` served with `Content-Disposition: attachment`); allowlisted embed domains (`youtube-nocookie.com`, `instagram.com`, `facebook.com`).
+- **Password & Session Hygiene:** Salted PBKDF2-SHA256 (100,000 iterations) with automatic migration from legacy `scrypt` hashes; `HttpOnly` staff session cookies (`SameSite=None; Secure; Partitioned` on HTTPS, `SameSite=Lax` locally) with CSRF `X-Requested-With` / same-origin checks; single-use SHA-256 hashed emergency recovery codes; zero tokens stored in `localStorage`.
+- **Upload & Embed Safety:** Signed server-authorized upload intents, magic-byte inspection for resumes (`PDF`, `DOCX`, `DOC` served with `Content-Disposition: attachment`), and allowlisted embed domains (`youtube-nocookie.com`, `instagram.com`, `facebook.com`).
 
-### E. Target Deployment & All-India Scaling Architecture
+### E. Production Edge Deployment Architecture
 
 ```mermaid
 flowchart TB
-    R["All-India Readers<br/>(Web &amp; Mobile PWA)"] --> CDN["Edge CDN &amp; WAF<br/>[Planned]"]
-    CDN --> FE["Frontend &amp; SSR Meta Gateway<br/>(React 19 + Vite + Express)"]
-    FE --> CACHE["Redis Response Cache<br/>&amp; Distributed Rate Limiter [Planned]"]
-    FE --> DB["Managed PostgreSQL<br/>(pg_trgm + Indexed Cursor Pagination) [Planned]"]
-    FE --> OBJ["S3 / Cloudflare R2<br/>(WebP Image Variants + Clips) [Planned]"]
+    R["All-India Readers<br/>(Web &amp; Mobile PWA)"] --> CF["Cloudflare Edge Network<br/>(Workers + Static Assets + Security Headers)"]
+    CF --> SSR["Edge SSR Meta &amp; Sitemaps<br/>(/news/:slug, /rss.xml, /news-sitemap.xml)"]
+    CF --> D1["Cloudflare D1 Edge SQL + FTS5<br/>(Stories, RBAC, Layouts, Cron)"]
+    CF --> IK["ImageKit Media CDN<br/>(Signed Uploads + WebP + Watermark)"]
 ```
 
 To scale reliably to **hundreds of daily articles and 100,000+ annual records across India**:
