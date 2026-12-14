@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 150" width="100%">
+  <defs><marker id="md-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/></marker></defs>
+  <rect width="960" height="150" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#0F172A">Media Infrastructure Workflow &mdash; Automated ImageKit &amp; Watermark Pipeline</text>
+  <rect x="24" y="52" width="136" height="68" rx="8" fill="#FAF9F6" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="92" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Media Upload</text>
+  <text x="92" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">CMS Picker or Direct</text>
+  <line x1="160" y1="86" x2="178" y2="86" stroke="#B91C1C" stroke-width="2" marker-end="url(#md-a)"/>
+
+  <rect x="180" y="52" width="136" height="68" rx="8" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.4"/>
+  <text x="248" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369A1">Validation</text>
+  <text x="248" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">MIME, Size &amp; Signed Auth</text>
+  <line x1="316" y1="86" x2="334" y2="86" stroke="#B91C1C" stroke-width="2" marker-end="url(#md-a)"/>
+
+  <rect x="336" y="52" width="136" height="68" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="404" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#991B1B">Categorised Folders</text>
+  <text x="404" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">18 Structured Paths</text>
+  <line x1="472" y1="86" x2="490" y2="86" stroke="#B91C1C" stroke-width="2" marker-end="url(#md-a)"/>
+
+  <rect x="492" y="52" width="136" height="68" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="560" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Image Optimisation</text>
+  <text x="560" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">WebP &amp; Aspect Cropping</text>
+  <line x1="628" y1="86" x2="646" y2="86" stroke="#B91C1C" stroke-width="2" marker-end="url(#md-a)"/>
+
+  <rect x="648" y="52" width="136" height="68" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+  <text x="716" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B45309">Editorial Watermark</text>
+  <text x="716" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Transparent Corner Brand</text>
+  <line x1="784" y1="86" x2="802" y2="86" stroke="#B91C1C" stroke-width="2" marker-end="url(#md-a)"/>
+
+  <rect x="804" y="52" width="132" height="68" rx="34" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="870" y="83" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">CDN Delivery</text>
+  <text x="870" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#047857">Responsive &amp; Cached</text>
+</svg>

@@ -1,322 +1,406 @@
 <div align="center">
 
-<img src="assets/hero-showcase.svg" alt="Do Record — All-India News Management Platform &amp; CRM" width="100%" />
+<img src="assets/banners/hero-banner.svg" alt="DoRecord News Platform — Engineered by Hexatom &amp; Aronar AI" width="100%" />
 
 <br /><br />
 
-[![Platform](https://img.shields.io/badge/Platform-All--India%20News%20CMS%20%26%20CRM-B91C1C?style=for-the-badge)](docs/FEATURES_AND_ROADMAP.md)
-[![Bilingual](https://img.shields.io/badge/Bilingual-English%20%2B%20Hindi%20Devanagari-5C1628?style=for-the-badge)](docs/DESIGN_AND_UX.md)
-[![Architecture](https://img.shields.io/badge/Architecture-React%2019%20%2B%20Cloudflare%20Workers%20%2B%20D1-1F1F23?style=for-the-badge)](docs/ARCHITECTURE_AND_DATABASE.md)
-[![License](https://img.shields.io/badge/License-Commercial%20Proprietary-9E1B32?style=for-the-badge)](#-copyright--licensing)
+<img src="https://img.shields.io/badge/Platform-Bilingual%20News%20%26%20Visual%20CMS-B91C1C?style=for-the-badge" alt="Platform Badge" />
+<img src="https://img.shields.io/badge/Languages-English%20%2B%20Hindi%20Devanagari-0369A1?style=for-the-badge" alt="Languages Badge" />
+<img src="https://img.shields.io/badge/Runtime-Cloudflare%20Workers%20%2B%20D1%20%2B%20ImageKit-0F172A?style=for-the-badge" alt="Runtime Badge" />
+<img src="https://img.shields.io/badge/Notice-Proprietary%20Product%20Showcase-991B1B?style=for-the-badge" alt="Notice Badge" />
 
-<br />
+<br /><br />
 
-[Product Overview](#-1-all-india-news-management-platform) •
-[Visual Showcase](#-3-visual-showcase--product-previews) •
-[Architecture](#-4-system--frontend-architecture) •
-[Workflows & RBAC](#-5-editorial-workflow--role-based-access) •
-[Database ER](#-6-database-architecture--er-model) •
-[All-India Scale](#-8-performance-security--all-india-scalability) •
-[Ecosystem](#-10-contributors-founder--ecosystem)
+[Overview](#1-product-overview) &bull;
+[Preview](#2-product-preview) &bull;
+[Capabilities](#3-platform-capabilities) &bull;
+[Public Site](#4-public-news-experience) &bull;
+[Admin CMS](#5-administrative-cms) &bull;
+[Media](#7-media-management-infrastructure) &bull;
+[Architecture](#8-technical-architecture) &bull;
+[Tech Stack](#13-technology-stack) &bull;
+[QA](#14-quality-assurance--testing) &bull;
+[Commercial](#18-commercial-availability) &bull;
+[Credits](#17-development-credits)
 
 </div>
 
-<img src="assets/section-divider.svg" alt="" width="100%" />
-
-> **Commercial Showcase Notice:** This public repository is a **technical architecture portfolio and client product showcase** for **Do Record** (`dorecord.in`). Proprietary application source code, environment secrets, credentials, and live datasets are maintained strictly inside a private repository.
+> **Public Showcase Notice:** This repository presents official product documentation, verified capabilities, architectural diagrams, and demonstration visuals for the **DoRecord News Platform**, engineered by **Hexatom** and **Aronar AI**. Underlying application source code, private APIs, databases, credentials, and client data are strictly excluded. See [NOTICE.md](NOTICE.md).
 
 ---
 
-## 1. All-India News Management Platform
+## 1. Product Overview
 
-**Do Record** is an enterprise-grade, **All-India Digital News Management Platform & Newsroom CRM** engineered for national media networks, multi-bureau digital newspapers, and regional journalism desks.
+**DoRecord** is a production-deployed, bilingual (**English and Hindi Devanagari**) **Digital News Publishing Platform and Administrative CMS** engineered to give newsrooms full editorial and visual independence without relying on developers for routine publishing or website updates.
 
-Instead of stitching together fragile CMS plugins, separate recruitment forms, and manual homepage edits, Do Record unifies **four core systems** into one cohesive platform:
-
-1. **Bilingual Digital Broadsheet:** High-contrast English & Hindi Devanagari reading experience with Light/Dark parity, district/state hubs, Web Speech API audio narration (TTS), and offline PWA caching.
-2. **No-Code Visual Website Studio:** Shopify/Canva-inspired click-to-edit homepage builder with Desktop/Mobile live preview, Draft/Publish state, Seat-Booking story pickers, and version revert.
-3. **4-Role Editorial & Operations CRM:** Role-scoped workspaces (`Super Admin`, `Manager / Editor`, `Journalist`, `Job Applicant`) plus an integrated Subscribers & Signups mail inbox.
-4. **Newsroom Recruitment Pipeline:** Built-in `/apply-job` portal with server-side magic-byte resume validation, live 4-step applicant tracking, editor-applicant messaging, and one-click promotion to `JOURNALIST`.
-
----
-
-## 2. Key Capabilities & Feature Map
+Built as a unified cloud software system rather than a static site, DoRecord combines a fast broadsheet reader website, a six-workspace mobile-ready Administrative CMS, visual drag-and-slot homepage controls, database-driven website page editing, newsroom recruitment workflows, an automated 18-folder ImageKit CDN pipeline, and persistent Cloudflare D1 storage.
 
 <div align="center">
-  <img src="assets/feature-map.svg" alt="Do Record Product Feature Map" width="100%" />
+  <img src="assets/infographics/responsive-ecosystem.svg" alt="DoRecord Responsive Product Ecosystem" width="100%" />
 </div>
 
----
-
-## 3. Visual Showcase & Product Previews
-
-All screenshots below are captured directly from the live Do Record broadsheet and admin studio interfaces.
-
-### Public Broadsheet & Reader Experience
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-home-light.png" alt="Desktop Broadsheet Light Mode" />
-      <br /><strong>Broadsheet Front Page — Light Mode (<code>#FAF9F6</code>)</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-home-dark.png" alt="Desktop Broadsheet Dark Mode" />
-      <br /><strong>Broadsheet Front Page — Dark Mode (<code>#0B0C0E</code>)</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-article-tts.png" alt="Article Reader with Audio TTS" />
-      <br /><strong>Article Reader + Bilingual Audio Narration (TTS)</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-web-stories.png" alt="Full-Screen Web Stories" />
-      <br /><strong>Full-Screen Tap-Through Web Stories</strong>
-    </td>
-  </tr>
-</table>
-
-### Newsroom Admin Panel & Mobile Experience
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-admin-visual-editor.png" alt="Visual Website Studio" />
-      <br /><strong>Visual Website Studio (Click-to-Edit Bento Canvas)</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/desktop-admin-ticker.png" alt="Breaking Ticker and Trending Manager" />
-      <br /><strong>Breaking Ticker &amp; Trending #01–#10 Workbench</strong>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="screenshots/mobile-home.png" alt="Mobile Reader View" />
-      <br /><strong>Mobile Broadsheet Experience</strong>
-    </td>
-    <td align="center" width="50%">
-      <img src="screenshots/mobile-admin.png" alt="Mobile Admin Desk" />
-      <br /><strong>Mobile Newsroom Operations</strong>
-    </td>
-  </tr>
-</table>
+Further context: [Product Overview (`docs/PRODUCT_OVERVIEW.md`)](docs/PRODUCT_OVERVIEW.md)
 
 ---
 
-## 4. System & Frontend Architecture
+## 2. Product Preview
 
-### A. System Architecture & Request Lifecycle
-
-```mermaid
-flowchart LR
-    U["Public Readers & Staff<br/>(Desktop / Mobile PWA)"] -->|HTTPS + HttpOnly Cookie / Bearer| W["Cloudflare Workers Edge Gateway<br/>(CSRF Guard + Rate Limiter + SSR Meta)"]
-    W -->|Static Assets & SPA| A["Cloudflare Assets<br/>(React 19 + Workbox PWA)"]
-    W -->|Edge SQL + FTS5 Search| D["Cloudflare D1 Database<br/>(Stories, RBAC, Layout, Audit)"]
-    W -->|Signed Upload Intents & Transforms| IK["ImageKit Media CDN<br/>(WebP + Responsive Srcset + Watermark)"]
-```
-
-### Frontend Component & State Flow
-- **Root Shell (`AppProvider` + `SmoothScrollProvider`):** Centralizes theme (`light` / `dark`), bilingual UI dictionary (`en` / `hi`), reader typography variables, bookmarks, and in-memory session state (`authToken`, `readerToken`, `applicantToken`).
-- **Public-Only Motion Layer:** Lenis smooth scrolling (`respectReducedMotion: false` when explicitly enabled, `syncTouch: false` for native mobile touch), GSAP `ScrollTrigger` reveals, and the curved visual carousel run on one synchronized `gsap.ticker` clock on public routes while remaining bypassed on `/admin`, `/manager`, `/journalist`, `/applicant`, `/login`, and when reduced motion is active (`auto` / `normal` / `reduced` persisted preferences).
-- **Admin Workspace Shell:** Role-scoped workspaces (*Overview*, *Newsroom*, *Media & Ticker*, *Job Applications*, *Website Editor*, *Settings & Team*) with URL `?tab=` persistence, Manual Placement Room, and permanent editorial retention.
-
----
-
-## 5. Editorial Workflow & Role-Based Access
-
-### B. Editorial Publishing Pipeline
-
-```mermaid
-flowchart LR
-    J["Journalist<br/>(Write Story + HI/EN Translate)"] --> D["DRAFT"]
-    D -->|Submit| R["PENDING_REVIEW"]
-    R -->|Needs Edits| C["CHANGES_REQUESTED"]
-    C --> D
-    R -->|Manager / Editor Approval| S["SCHEDULED<br/>(IST Cron Tick)"]
-    R -->|Immediate Publish| P["PUBLISHED"]
-    S --> P
-    P --> L["Public Broadsheet<br/>(RSS + Sitemap + Ticker)"]
-    P -->|Retire| A["ARCHIVED"]
-```
-
-### C. Role-Based Access Control (RBAC)
+Real product captures inside clean desktop and mobile presentation frames:
 
 <div align="center">
-  <img src="assets/rbac-matrix.svg" alt="Role-Based Access Control Matrix" width="100%" />
+  <img src="assets/banners/showcase-desktop-pair.webp" alt="DoRecord Desktop Light and Dark Broadsheet Preview" width="100%" />
+  <br /><br />
+  <img src="assets/banners/showcase-mobile-pair.webp" alt="DoRecord Mobile Broadsheet and Article Reader Preview" width="88%" />
+  <br /><br />
+  <img src="assets/banners/showcase-admin-pair.webp" alt="DoRecord Sanitised Admin Workspace Preview" width="100%" />
 </div>
 
 ---
 
-## 6. Database Architecture & ER Model
+## 3. Platform Capabilities
 
-### D. Entity-Relationship Model
+Every capability below has been verified directly against the delivered application:
 
-> **Production Edge Architecture:** Do Record runs on **Cloudflare Workers + Cloudflare D1 (SQLite Edge + FTS5)** with **Cloudflare Static Assets** and **ImageKit CDN** for direct signed uploads, WebP delivery, responsive `srcset` sizing, and centralized editorial watermarking.
-
-```mermaid
-erDiagram
-    USERS ||--o{ SESSIONS : "authenticates"
-    USERS ||--o{ ARTICLES : "authors"
-    USERS ||--o{ AUDIT_LOG : "records"
-    CATEGORIES ||--o{ ARTICLES : "categorizes"
-    MEDIA ||--o{ ARTICLES : "illustrates"
-    ARTICLES }o--o{ LAYOUT_STATE : "booked into slots"
-
-    USERS {
-        text id PK
-        text user_id UK
-        text role
-        boolean is_active
-        boolean can_publish_direct
-    }
-    SESSIONS {
-        text token_hash PK
-        text user_id FK
-        timestamptz expires_at
-        timestamptz revoked_at
-    }
-    CATEGORIES {
-        text id PK
-        text slug UK
-        text name_hi
-        text name_en
-        text color_hex
-    }
-    ARTICLES {
-        text id PK
-        text slug UK
-        text title
-        jsonb blocks
-        text category_id FK
-        text region_tag
-        text language
-        text author_id FK
-        text status
-        bigint view_count
-    }
-    MEDIA {
-        text id PK
-        text uploader_id
-        text storage_provider
-        text url
-        text mime
-    }
-    LAYOUT_STATE {
-        text page_key PK
-        int draft_version
-        int live_version
-        jsonb draft_sections
-        jsonb live_sections
-    }
-    OPINIONS {
-        text id PK
-        text status
-        text message
-    }
-    NEWSLETTER_SUBSCRIBERS {
-        text id PK
-        text email UK
-    }
-    AUDIT_LOG {
-        text id PK
-        text actor_user_id FK
-        text action
-        text entity_type
-    }
-```
-
----
-
-## 7. Technology Stack & Feature Matrix
-
-### Core Technologies
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,nodejs,express,postgres,git&theme=dark" alt="Technology Stack Icons" />
-</div>
-
-<br />
-
-| Layer | Stack | Role |
+| Domain | Verified Capabilities | Reference |
 | :--- | :--- | :--- |
-| **Frontend UI** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 | SPA broadsheet, role dashboards, and Visual Website Studio |
-| **Motion & Media** | GSAP (`ScrollTrigger`), Lenis, Embla Carousel, Lucide React | Public scroll reveals, unified `gsap.ticker` clock, curved inertial carousel, iconography |
-| **Edge Backend & Validation** | Cloudflare Workers, Cloudflare Assets, Zod | Modular edge REST APIs, SSR Open Graph meta, CSRF & D1 rate limiting, RSS/Sitemap/News Sitemap |
-| **Edge Database & Search** | Cloudflare D1 (SQLite Edge + FTS5) | Relational stories, RBAC, sessions, layouts, media registry, audit log, and scheduled cron jobs |
-| **Media CDN & PWA** | ImageKit CDN, Workbox (`vite-plugin-pwa`), Web Speech API | Direct signed WebP uploads, editorial watermarking, offline caching, and bilingual audio narration |
-
-### Implemented vs. Planned Capabilities
-
-| Feature / Component | Status | Technical Reality |
-| :--- | :---: | :--- |
-| Bilingual Broadsheet, District Hubs, Search & IST Archive | **Implemented** | Live in React SPA + Cloudflare Workers & D1 FTS5 |
-| Visual Website Studio (Visual, Sections, Manual Placement Room) | **Implemented** | Click-to-edit canvas + inspector backed by `layout_state` with optimistic locking & revert |
-| 4-Role Staff Auth, Unified Login, Recovery Codes & Recruitment Desk | **Implemented** | PBKDF2-SHA256 auth, `HttpOnly` cookie + CSRF guard, single-use recovery codes |
-| Curved Visual Carousel, Web Stories, Videos/Reels & TTS | **Implemented** | `gsap.ticker` glide + Embla touch-safe carousels + Web Speech API |
-| ImageKit Direct Upload, WebP Variants & Editorial Watermarking | **Implemented** | Signed upload intents, responsive `srcset`, centralized `do-record-in.webp` overlay |
-| Dynamic SSR Open Graph Meta, `rss.xml`, `sitemap.xml` & `news-sitemap.xml` | **Implemented** | Edge HTML meta/JSON-LD injection + 48-hour Google News XML feed |
-| PWA Service Worker & Subscribers/Signups Inbox | **Implemented** | Workbox caching (uncached HTML for instant updates) + optional Resend email alerts |
-| AI News Assistant | **Opt-In / Off by Default** | Toggleable chat widget grounded in published D1 stories (`enableAiChatbot` default `false`) |
-| Digital E-Paper Viewer | **Planned** | Multi-edition PDF/page e-paper reader for post-launch phase |
+| **Digital News Publishing** | Bilingual (EN/HI) broadsheet front page, category feeds, state & district desks, trending cards, breaking wires, IST date archive, and search | [Features Guide](docs/FEATURES.md) |
+| **Editorial & Visual CMS** | Six-workspace admin console uniting Story Composer, Bulk Multi-Article Upload, deterministic News Cleaner, Visual Studio, Sections & **Web Wireframe** | [Editorial Workflow](docs/EDITORIAL_WORKFLOW.md) |
+| **Website Page Management** | Database-backed bilingual editing for About Us, Contact, Privacy, Terms, Corrections, Careers, and section headings with draft/publish isolation | [Features Guide](docs/FEATURES.md) |
+| **Media & Watermarking** | Direct ImageKit upload, WebP compression, **18 categorised media folders**, Media Library picker, and centralised transparent bottom-right watermarks | [Media Infrastructure](docs/MEDIA_INFRASTRUCTURE.md) |
+| **Web Stories & Multimedia** | Interactive `9:16` tap-through Web Stories studio, Blogs & Explainers, curated Photo Gallery, Videos, Vertical Reels, and speech audio narration (TTS) | [Features Guide](docs/FEATURES.md) |
+| **Recruitment & Team Ops** | Public editorial careers portal, applicant tracking desk, candidate review actions, role-based staff governance, and editorial team showcase | [Security Overview](docs/SECURITY_OVERVIEW.md) |
+| **SEO, Edge & Verification** | Worker server-rendered Open Graph cards, RSS, XML & News sitemaps, Cloudflare Workers + D1 persistence, unit tests, integration checks & browser QA | [QA Report](docs/QUALITY_ASSURANCE.md) |
 
 ---
 
-## 8. Performance, Security & All-India Scalability
+## 4. Public News Experience
 
-### Security Controls (Implemented)
-- **Password & Session Hygiene:** Salted PBKDF2-SHA256 (100,000 iterations) with automatic migration from legacy `scrypt` hashes; `HttpOnly` staff session cookies (`SameSite=None; Secure; Partitioned` on HTTPS, `SameSite=Lax` locally) with CSRF `X-Requested-With` / same-origin checks; single-use SHA-256 hashed emergency recovery codes; zero tokens stored in `localStorage`.
-- **Upload & Embed Safety:** Signed server-authorized upload intents, magic-byte inspection for resumes (`PDF`, `DOCX`, `DOC` served with `Content-Disposition: attachment`), and allowlisted embed domains (`youtube-nocookie.com`, `instagram.com`, `facebook.com`).
+All public screenshots below are captured directly from the live broadsheet interface across Light mode, Dark mode, desktop (`1440px`), and mobile (`390px`):
 
-### E. Production Edge Deployment Architecture
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/home-light.webp" alt="Desktop Homepage Light Mode" />
+      <br /><strong>Broadsheet Homepage (Light Canvas)</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/home-dark.webp" alt="Desktop Homepage Dark Mode" />
+      <br /><strong>Broadsheet Homepage (Dark Mode)</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/navigation-trending.webp" alt="Top Picks Carousel and Trending Now" />
+      <br /><strong>Top Picks Spotlight &amp; Trending Now Carousel</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/sports-regional.webp" alt="Sports Desk and Regional Filter" />
+      <br /><strong>Sports Desk &amp; Regional Filter Bar</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/article-reader.webp" alt="Article Reader Typography and Audio Controls" />
+      <br /><strong>Article Reader, Typography Controls &amp; Audio TTS</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/web-stories.webp" alt="Visual Web Stories Hub" />
+      <br /><strong>9:16 Visual Web Stories Hub</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/blogs-multimedia.webp" alt="Blogs and Explainers Hub" />
+      <br /><strong>Newsroom Blogs &amp; Civic Explainers</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/about-us.webp" alt="About Us Editorial Mission" />
+      <br /><strong>About Us &amp; Engineering Credits</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/screenshots/desktop/careers.webp" alt="Careers and Recruitment Portal" />
+      <br /><strong>Editorial Careers &amp; Application Portal</strong>
+    </td>
+    <td align="center" width="50%">
+      <table>
+        <tr>
+          <td width="50%"><img src="assets/screenshots/mobile/mobile-home.webp" alt="Mobile Broadsheet" /></td>
+          <td width="50%"><img src="assets/screenshots/mobile/mobile-article.webp" alt="Mobile Article Reader" /></td>
+        </tr>
+      </table>
+      <strong>Mobile Front Page &amp; Article Reading View</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 5. Administrative CMS
+
+Sanitised screenshots below were captured from an **isolated local synthetic demonstration dataset** to illustrate actual CMS workflows without exposing real operator identities, emails, private URLs, or production records:
+
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-dashboard.webp" alt="Admin Dashboard Overview" />
+      <br /><strong>Newsroom Dashboard &amp; Quotas</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-articles.webp" alt="Article Management Table" />
+      <br /><strong>Stories &amp; Publication Management</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-composer.webp" alt="Article Composer with News Cleaner" />
+      <br /><strong>Story Composer &amp; Clean Formatter</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-media-library.webp" alt="Categorised ImageKit Media Library" />
+      <br /><strong>Categorised Media Library</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-website-pages.webp" alt="Database Website Page Management" />
+      <br /><strong>Website Pages Editor (D1 CMS)</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-categories-regions.webp" alt="Categories and Regions Management" />
+      <br /><strong>Dynamic Categories &amp; Regions</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-visual-carousel.webp" alt="Web Wireframe and Visual Studio" />
+      <br /><strong>Synchronized Web Wireframe</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-webstories.webp" alt="Web Stories Studio" />
+      <br /><strong>Web Stories Studio</strong>
+    </td>
+    <td align="center" width="33.3%">
+      <img src="assets/screenshots/admin-demo/admin-recruitment.webp" alt="Hiring Desk Management" />
+      <br /><strong>Editorial Hiring Desk</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 6. Editorial & Publishing Workflows
+
+<div align="center">
+  <img src="assets/diagrams/editorial-workflow.svg" alt="Editorial Publishing Workflow Diagram" width="100%" />
+</div>
+
+- **Three Synchronized Layout Modes:** Editors switch freely between **Visual Studio**, **Placement Room / Sections**, and **Web Wireframe** against a single shared draft/live layout configuration.
+- **Clean & Format News + Bulk Upload:** Deterministic text normalization cleans pasted markdown/JSON drafts without altering facts, while bulk upload stages multi-story drafts safely before publication.
+- Deep dive: [Editorial & Publishing Workflows (`docs/EDITORIAL_WORKFLOW.md`)](docs/EDITORIAL_WORKFLOW.md)
+
+---
+
+## 7. Media Management Infrastructure
+
+<div align="center">
+  <img src="assets/diagrams/media-pipeline.svg" alt="Media Infrastructure Workflow Diagram" width="100%" />
+</div>
+
+- **Zero Manual Cloud Storage Friction:** Every image editor offers **Upload Image**, **Media Library**, and **Image URL** controls.
+- **18 Structured ImageKit Folders:** Separates editorial photography, Web Stories, blogs, team portraits, about photos, banners, careers, SEO assets, and brand marks automatically.
+- **Transparent Aspect-Locked Watermarks:** Applies DoRecord's transparent corner mark (`~7–9%` proportional scale, subtle opacity, zero white background) with container aspect cropping so cards never clip the bottom-right corner across desktop, tablet, or mobile. Team portraits, logos, and UI chrome remain excluded.
+- Deep dive: [Media Infrastructure (`docs/MEDIA_INFRASTRUCTURE.md`)](docs/MEDIA_INFRASTRUCTURE.md)
+
+---
+
+## 8. Technical Architecture
+
+<div align="center">
+  <img src="assets/diagrams/system-architecture.svg" alt="High-Level System Architecture Diagram" width="100%" />
+</div>
 
 ```mermaid
 flowchart TB
-    R["All-India Readers<br/>(Web &amp; Mobile PWA)"] --> CF["Cloudflare Edge Network<br/>(Workers + Static Assets + Security Headers)"]
-    CF --> SSR["Edge SSR Meta &amp; Sitemaps<br/>(/news/:slug, /rss.xml, /news-sitemap.xml)"]
-    CF --> D1["Cloudflare D1 Edge SQL + FTS5<br/>(Stories, RBAC, Layouts, Cron)"]
-    CF --> IK["ImageKit Media CDN<br/>(Signed Uploads + WebP + Watermark)"]
+    Users["Readers & Administrators<br/>(Desktop / Mobile / PWA)"] --> UI["DoRecord Public Website & Admin CMS<br/>(React 19 + TypeScript + Vite)"]
+    UI --> Edge["Cloudflare Workers Edge Runtime<br/>(Static Assets + REST APIs + SSR SEO + Crons)"]
+    Edge --> DB["Cloudflare D1 Edge Database"]
+    Edge --> IK["ImageKit Media Infrastructure"]
+    DB --> Out["Optimised Edge & CDN Delivery"]
+    IK --> Out
 ```
 
-To scale reliably to **hundreds of daily articles and 100,000+ annual records across India**:
-- **Indexed PostgreSQL Queries:** Replace in-memory JSON array scans with composite indexes on `(status, published_at DESC)` and `(category_id, status, published_at DESC)`, plus `pg_trgm` GIN indexes for bilingual Hindi/Latin search.
-- **Pre-Generated WebP Variants:** Derive `thumb`, `card`, and `hero` sizes on upload and serve via S3/R2 + CDN.
-- **Route-Level Code Splitting & SSR Meta:** Lazy-load admin studio bundles and inject per-article Open Graph tags server-side for social sharing and Google News (`news-sitemap.xml`).
+Deep dive: [Technical Architecture (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)
 
 ---
 
-## 9. Development Roadmap & Supporting Docs
+## 9. Database & Content Management
 
-| Document | Focus |
-| :--- | :--- |
-| [Features & Product Roadmap](docs/FEATURES_AND_ROADMAP.md) | Detailed live capabilities, recruitment workflow, and phased national roadmap |
-| [Architecture & Database Plan](docs/ARCHITECTURE_AND_DATABASE.md) | Component architecture, PostgreSQL schema design, indexing, and scaling strategy |
-| [Design System & UX Principles](docs/DESIGN_AND_UX.md) | Editorial palette tokens, Devanagari typography ergonomics, and motion accessibility |
+- **Persistent Cloudflare D1 Storage:** Structured relational storage governs articles, rich content blocks, draft/live homepage layouts, editable public website pages (`About`, `Contact`, `Privacy`, `Terms`, `Corrections`, `Recruitment`, banners), categories, regional hubs, Web Stories, blogs, media inventory, and audit activity.
+- **Draft Isolation:** Homepage layout modifications and database-managed page updates save as isolated drafts until explicitly verified and published.
 
 ---
 
-## 10. Contributors, Founder & Ecosystem
+## 10. Security & Access Management
 
-### Contributors
-
-| Contributor | GitHub Profile |
-| :--- | :--- |
-| **Pranav Raj Sahu** | [@pranavsahu005](https://github.com/pranavsahu005) |
-| **Futures17** | [@futures17](https://github.com/futures17) |
-| **Aarush** | [@aarushxox](https://github.com/aarushxox) |
-
-### Founder & Ecosystem
-
-| Category | Links |
-| :--- | :--- |
-| **Founder Profile** | [Portfolio](https://pranav005-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/pranav-sahu-bb86b8234) · [Devpost](https://devpost.com/pranavsahu005) · [Instagram](https://www.instagram.com/the_future_of_explainer) |
-| **Hexatom & Aronar AI Ecosystem** | [Hexatom](https://hexatom-org.vercel.app/) · [Aronar AI](https://aronar-ai.vercel.app/) · [Wear Tome](https://weartome.in/) |
-| **Commercial & Product Inquiries** | `editorial@dorecord.in` · `https://dorecord.in` |
+- **Server-Enforced RBAC & Auth:** Staff sessions rely on salted password hashing, `HttpOnly` cookies, CSRF protection, return-path validation, and hashed single-use emergency recovery codes enforced server-side across staff and applicant accounts.
+- **Strict Secret Isolation:** All ImageKit private keys and runtime secrets reside strictly inside encrypted server bindings, never in client bundles or public files.
+- Deep dive: [Security Overview (`docs/SECURITY_OVERVIEW.md`)](docs/SECURITY_OVERVIEW.md)
 
 ---
 
-## 11. Copyright & Licensing
+## 11. Responsive Design
 
-**Copyright © 2026 Pranav Raj Sahu · Hexatom Team / Aronar AI. All Rights Reserved.**
+- **Desktop, Tablet & Mobile Parity:** Asymmetric 12-column desktop broadsheet collapses cleanly into touch-friendly mobile cards (`390px`+ verified with zero horizontal overflow), paired with bottom quick-access bars and responsive CMS admin drawers.
+- **Motion & Touch Safety:** Public smooth scrolling (`Lenis`) and GSAP reveals run on one unified ticker clock while keeping mobile touch scrolling natural, respecting OS reduced-motion preferences with an explicit visitor toggle, and keeping Admin CMS editors scroll-native.
 
-This repository is a proprietary commercial product showcase. No open-source license (including MIT) is granted for the underlying application source code, design assets, or newsroom workflows. For commercial licensing, enterprise newsroom deployments, or partnership inquiries, contact `editorial@dorecord.in`.
+---
+
+## 12. Engineering & AI Development Workflow
+
+<div align="center">
+  <img src="assets/diagrams/engineering-workflow.svg" alt="Engineering and AI-Assisted Development Lifecycle" width="100%" />
+</div>
+
+AI coding agents, design tools, and specification review tools assisted engineering velocity under structured human review and automated testing gates. Live published DoRecord journalism relies strictly on editorially authored and database-stored content.
+
+Deep dive: [Engineering Workflow (`docs/ENGINEERING_WORKFLOW.md`)](docs/ENGINEERING_WORKFLOW.md)
+
+---
+
+## 13. Technology Stack
+
+### Production Runtime & Cloud Infrastructure
+
+<table>
+  <tr>
+    <td align="center" width="110"><img src="assets/technology/react.svg" width="32" alt="React" /><br /><strong>React 19</strong></td>
+    <td align="center" width="110"><img src="assets/technology/typescript.svg" width="32" alt="TypeScript" /><br /><strong>TypeScript</strong></td>
+    <td align="center" width="110"><img src="assets/technology/javascript.svg" width="32" alt="JavaScript" /><br /><strong>JavaScript</strong></td>
+    <td align="center" width="110"><img src="assets/technology/vite.svg" width="32" alt="Vite" /><br /><strong>Vite</strong></td>
+    <td align="center" width="110"><img src="assets/technology/tailwindcss.svg" width="32" alt="Tailwind CSS" /><br /><strong>Tailwind CSS</strong></td>
+    <td align="center" width="110"><img src="assets/technology/gsap.svg" width="32" alt="GSAP" /><br /><strong>GSAP</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="110"><img src="assets/technology/cloudflare-workers.svg" width="32" alt="Cloudflare Workers" /><br /><strong>Workers</strong></td>
+    <td align="center" width="110"><img src="assets/technology/cloudflare-d1.svg" width="32" alt="Cloudflare D1" /><br /><strong>Cloudflare D1</strong></td>
+    <td align="center" width="110"><img src="assets/technology/imagekit.svg" width="32" alt="ImageKit" /><br /><strong>ImageKit</strong></td>
+    <td align="center" width="110"><img src="assets/technology/cloudflare.svg" width="32" alt="Cloudflare CDN" /><br /><strong>Cloudflare CDN</strong></td>
+    <td align="center" width="110"><img src="assets/technology/nodejs.svg" width="32" alt="Node.js" /><br /><strong>Node.js</strong></td>
+    <td align="center" width="110"><img src="assets/technology/html5.svg" width="32" alt="HTML5 &amp; PWA" /><br /><strong>HTML5 / PWA</strong></td>
+  </tr>
+</table>
+
+### Engineering, Testing & AI Development Tools
+
+<table>
+  <tr>
+    <td align="center" width="110"><img src="assets/technology/git.svg" width="32" alt="Git" /><br /><strong>Git</strong></td>
+    <td align="center" width="110"><img src="assets/technology/github.svg" width="32" alt="GitHub" /><br /><strong>GitHub</strong></td>
+    <td align="center" width="110"><img src="assets/technology/vscode.svg" width="32" alt="VS Code" /><br /><strong>VS Code</strong></td>
+    <td align="center" width="110"><img src="assets/technology/playwright.svg" width="32" alt="Playwright" /><br /><strong>Playwright</strong></td>
+    <td align="center" width="110"><img src="assets/technology/opencode.svg" width="32" alt="OpenCode" /><br /><strong>OpenCode</strong></td>
+    <td align="center" width="110"><img src="assets/technology/google-antigravity.svg" width="32" alt="Google Antigravity Pro" /><br /><strong>Antigravity Pro</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="110"><img src="assets/technology/google-ai-studio.svg" width="32" alt="Google AI Studio" /><br /><strong>AI Studio</strong></td>
+    <td align="center" width="110"><img src="assets/technology/gemini.svg" width="32" alt="Gemini Pro" /><br /><strong>Gemini Pro</strong></td>
+    <td align="center" width="110"><img src="assets/technology/claude.svg" width="32" alt="Claude" /><br /><strong>Claude</strong></td>
+    <td align="center" width="110"><img src="assets/technology/chatgpt.svg" width="32" alt="ChatGPT" /><br /><strong>ChatGPT</strong></td>
+    <td align="center" width="110"><img src="assets/technology/gpt-astra.svg" width="32" alt="GPT Astra Pro" /><br /><strong>GPT Astra Pro</strong></td>
+    <td align="center" width="110"><img src="assets/technology/base44.svg" width="32" alt="Base44" /><br /><strong>Base44 (UX Ref)</strong></td>
+  </tr>
+</table>
+
+Full breakdown including Design & UX research approach: [Technology Stack (`docs/TECHNOLOGY_STACK.md`)](docs/TECHNOLOGY_STACK.md)
+
+---
+
+## 14. Quality Assurance & Testing
+
+| Verification Check | Verified Result | Notes |
+| :--- | :---: | :--- |
+| **Shared Unit Test Suite** | **56 / 56 Passed** | Domain layout rules, cleaner/formatter, folder routing, watermarks, motion guards |
+| **Frontend & Worker TypeScript** | **Passed (0 Errors)** | Clean compilation across frontend and Cloudflare Worker targets |
+| **Worker + D1 Integration Suite** | **Passed** | End-to-end APIs, draft isolation, media lifecycle, RBAC, and recovery flows |
+| **ImageKit Folder & Watermark Audit** | **Completed** | 18 canonical media categories structured; transparent corner watermark verified |
+| **Automated Desktop & Mobile Browser QA** | **Passed (Chromium)** | Responsive Light/Dark rendering, zero horizontal overflow, clean public routes |
+| **Physical-Device Owner Acceptance** | **Pending** | Real-device client verification on physical Windows PC and mobile phones remains pending |
+
+Details: [Quality Assurance & Testing (`docs/QUALITY_ASSURANCE.md`)](docs/QUALITY_ASSURANCE.md)
+
+---
+
+## 15. Cloud Deployment Infrastructure
+
+<div align="center">
+  <img src="assets/infographics/production-infrastructure.svg" alt="Production Deployment Infrastructure Overview" width="100%" />
+</div>
+
+- Serverless Cloudflare Workers serve the compiled React/Vite asset bundle alongside edge REST endpoints, server-rendered SEO metadata, and scheduled maintenance jobs backed by Cloudflare D1 and ImageKit CDN.
+
+---
+
+## 16. Product Use Cases
+
+DoRecord demonstrates a turnkey software foundation adaptable for:
+
+- Digital News Organisations & Independent Online Publishers
+- Bilingual / Regional District News Networks
+- Editorial Teams Requiring Structured Review & Bulk Imports
+- Media Businesses, Digital Magazines & Visual Web Story Outlets
+- Content-Driven Organisations Seeking Custom Visual Wireframe CMS Builds
+
+---
+
+## 17. Development Credits
+
+**DoRecord News Platform — Engineered by Hexatom & Aronar AI**
+
+| Role | Credit | Verified Profile / Reference |
+| :--- | :--- | :--- |
+| **Founder & Project Lead** | **Pranav Raj Sahu** | [Portfolio](https://pranav005-portfolio.netlify.app/) &bull; [LinkedIn](https://www.linkedin.com/in/pranav-sahu-bb86b8234/) &bull; [Instagram](https://www.instagram.com/the_future_of_explainer/) &bull; [GitHub (`@pranavsahu005`)](https://github.com/pranavsahu005) |
+| **Backend Development & Project Coordination** | **Saif Alam** | [GitHub (`@Saif7033`)](https://github.com/Saif7033) |
+| **Ecosystem Brand Reference** | **Wear Tome** | [GitHub (`@weartome`)](https://github.com/weartome) &mdash; Ecosystem retail/e-commerce brand reference within the broader Hexatom &amp; Aronar AI portfolio (not listed as a DoRecord code contributor) |
+
+---
+
+## 18. Commercial Availability
+
+Custom digital news platforms, bilingual editorial CMS suites, visual wireframe editors, and cloud media pipelines developed by **Hexatom** and **Aronar AI** are available for tailored commercial engagements and custom deployments scoped per organisation.
+
+Details: [Commercial Availability (`docs/COMMERCIAL_AVAILABILITY.md`)](docs/COMMERCIAL_AVAILABILITY.md)
+
+---
+
+## 19. Contact & Professional Profiles
+
+- **Engineering Partner:** [Hexatom](https://hexatom-org.vercel.app/)
+- **Technology & AI Partner:** [Aronar AI](https://aronar-ai.vercel.app/)
+- **Founder & Project Lead:** [Pranav Raj Sahu — LinkedIn](https://www.linkedin.com/in/pranav-sahu-bb86b8234/) &bull; [Portfolio](https://pranav005-portfolio.netlify.app/) &bull; [Instagram](https://www.instagram.com/the_future_of_explainer/)
+- **GitHub Ecosystem:** [`@pranavsahu005`](https://github.com/pranavsahu005) &bull; [`@Saif7033`](https://github.com/Saif7033) &bull; [`@weartome`](https://github.com/weartome)
+- **Public Product Inquiry Reference:** `https://dorecord.in` &bull; `editorial@dorecord.in`
+
+---
+
+## 20. Proprietary Software Notice
+
+> **This repository contains product documentation and demonstration assets only. The underlying application source code, proprietary implementation, and private infrastructure are not included. All applicable rights remain with their respective owners.**
+
+No open-source license is granted for any application design, code, or editorial asset described herein. Full notice: [NOTICE.md](NOTICE.md).
+
+---
+
+<div align="center">
+  <img src="assets/branding/hexatom-logo.webp" height="32" alt="Hexatom" />&nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+  <img src="assets/branding/aronar-logo.webp" height="30" alt="Aronar AI" />&nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+  <img src="assets/branding/dorecord-logo.webp" height="30" alt="DoRecord" />
+  <br /><br />
+  <strong>Engineered by Hexatom &amp; Aronar AI</strong> &bull;
+  <a href="https://www.linkedin.com/in/pranav-sahu-bb86b8234/">LinkedIn</a> &bull;
+  <a href="https://www.instagram.com/the_future_of_explainer/">Instagram</a> &bull;
+  <a href="https://github.com/pranavsahu005">GitHub (@pranavsahu005)</a> &bull;
+  <a href="https://github.com/Saif7033">@Saif7033</a> &bull;
+  <a href="https://github.com/weartome">@weartome</a>
+  <br />
+  <sub>Copyright &copy; 2026 Hexatom &amp; Aronar AI. All Rights Reserved. Proprietary Product Showcase — Not Open Source.</sub>
+</div>
