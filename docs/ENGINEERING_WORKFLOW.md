@@ -9,7 +9,7 @@
 Every stage of the DoRecord platform moved through an auditable sequence from editorial domain requirements to verified production deployment:
 
 <div align="center">
-  <img src="../assets/diagrams/engineering-workflow.svg" alt="Hexatom and Aronar AI Engineering Workflow" width="100%" />
+  <img src="../assets/diagrams/engineering-workflow.webp" alt="Hexatom and Aronar AI Engineering Workflow" width="100%" />
 </div>
 
 ```mermaid

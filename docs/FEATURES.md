@@ -40,3 +40,30 @@ Every capability listed below has been directly verified against the active prod
 - **Web Stories, Blogs, Videos & Visual Carousel Managers:** Dedicated authoring controls for 9:16 vertical slides, blog explainers, video/reel metadata, and visual showcase slides.
 - **Hiring Desk & Team Role Management:** Review candidate submissions, shortlist or update hiring status, promote selected reporters into editorial roles, and govern staff role permissions.
 - **Backup Export & Guided Onboarding Tour:** Full editorial JSON/ZIP backup export and contextual non-intrusive step-by-step tour for newsroom onboarding.
+
+---
+
+## 3. Additional Platform & Admin Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="../assets/screenshots/desktop/navigation-trending.webp" alt="Top Picks and Trending Carousel" /><br /><strong>Top Picks &amp; Trending Now Carousel</strong></td>
+    <td align="center" width="50%"><img src="../assets/screenshots/desktop/blogs-multimedia.webp" alt="Blogs and Explainers Hub" /><br /><strong>Newsroom Blogs &amp; Explainers</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../assets/screenshots/desktop/about-us.webp" alt="About Us Page" /><br /><strong>About Us &amp; Editorial Identity</strong></td>
+    <td align="center" width="50%"><img src="../assets/screenshots/desktop/careers.webp" alt="Careers Application Portal" /><br /><strong>Public Recruitment &amp; Careers Portal</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-media-library.webp" alt="Media Library" /><br /><strong>Categorised ImageKit Media Library (Demo)</strong></td>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-website-pages.webp" alt="Website Pages Editor" /><br /><strong>Website Pages Editor — D1 CMS (Demo)</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-categories-regions.webp" alt="Categories and Regions" /><br /><strong>Categories &amp; Regional Editions (Demo)</strong></td>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-recruitment.webp" alt="Hiring Desk" /><br /><strong>Editorial Hiring Desk (Demo)</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-articles.webp" alt="Stories Management" /><br /><strong>Stories &amp; Publication Management (Demo)</strong></td>
+    <td align="center" width="50%"><img src="../assets/screenshots/admin-demo/admin-webstories.webp" alt="Web Stories Studio" /><br /><strong>Web Stories Studio (Demo)</strong></td>
+  </tr>
+</table>

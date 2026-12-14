@@ -7,7 +7,7 @@
 ## 1. End-to-End Editorial Publishing Workflow
 
 <div align="center">
-  <img src="../assets/diagrams/editorial-workflow.svg" alt="DoRecord Editorial Publishing Workflow" width="100%" />
+  <img src="../assets/diagrams/editorial-workflow.webp" alt="DoRecord Editorial Publishing Workflow" width="100%" />
 </div>
 
 ```mermaid

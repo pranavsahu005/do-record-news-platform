@@ -15,7 +15,7 @@ Rather than deploying a static website that requires developer intervention for 
 3. **Cloud Edge Runtime & Automated Media CDN:** Served on serverless cloud infrastructure paired with a persistent edge relational database and automated ImageKit image optimization, web conversion, responsive cropping, and transparent editorial watermarking.
 
 <div align="center">
-  <img src="../assets/infographics/responsive-ecosystem.svg" alt="DoRecord Responsive Product Ecosystem" width="100%" />
+  <img src="../assets/infographics/responsive-ecosystem.webp" alt="DoRecord Responsive Product Ecosystem" width="100%" />
 </div>
 
 ---

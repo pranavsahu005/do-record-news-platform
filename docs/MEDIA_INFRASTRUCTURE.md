@@ -9,7 +9,7 @@
 Administrators do not interact with cloud storage consoles, credentials, or raw file paths. Every image uploader across the CMS flows through one centralised ImageKit pipeline:
 
 <div align="center">
-  <img src="../assets/diagrams/media-pipeline.svg" alt="DoRecord Media Infrastructure Workflow" width="100%" />
+  <img src="../assets/diagrams/media-pipeline.webp" alt="DoRecord Media Infrastructure Workflow" width="100%" />
 </div>
 
 ```mermaid

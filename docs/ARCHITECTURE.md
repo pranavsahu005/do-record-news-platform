@@ -9,7 +9,7 @@
 DoRecord operates as a cohesive cloud-native web platform backed by edge serverless compute, an edge relational SQL database, and a dedicated media transformation CDN.
 
 <div align="center">
-  <img src="../assets/diagrams/system-architecture.svg" alt="DoRecord High-Level System Architecture" width="100%" />
+  <img src="../assets/diagrams/system-architecture.webp" alt="DoRecord High-Level System Architecture" width="100%" />
 </div>
 
 ```mermaid
@@ -39,7 +39,7 @@ flowchart TB
 ## 3. Production Infrastructure Topology
 
 <div align="center">
-  <img src="../assets/infographics/production-infrastructure.svg" alt="DoRecord Production Infrastructure Overview" width="100%" />
+  <img src="../assets/infographics/production-infrastructure.webp" alt="DoRecord Production Infrastructure Overview" width="100%" />
 </div>
 
 - **Edge Hosting & Compute:** Built SPA bundles and serverless backend handlers are co-hosted on Cloudflare infrastructure for single-origin request delivery without cross-domain API CORS latency.
